@@ -1,0 +1,3140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>رمضان كرافت S1 | السيرفر الرسمي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a0520;
+            --primary-purple: #5a2d8c;
+            --accent-gold: #ffcc00;
+            --accent-gold-light: #ffdb4d;
+            --green-law: #27ae60;
+            --yellow-law: #f39c12;
+            --blue-law: #3498db;
+            --purple-law: #9b59b6;
+            --red-law: #e74c3c;
+            --text-light: #ffffff;
+            --card-bg: rgba(30, 15, 60, 0.9);
+            --gradient-purple: linear-gradient(135deg, #5a2d8c 0%, #3d1368 100%);
+            --gradient-gold: linear-gradient(135deg, #ffcc00 0%, #ffdb4d 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Almarai', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0520 0%, #1a0b35 50%, #0a0520 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* شاشة التحميل */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader-logo {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 204, 0, 0.3);
+        }
+        
+        .loader-bar {
+            width: 300px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .loader-progress {
+            height: 100%;
+            width: 0%;
+            background: var(--gradient-purple);
+            border-radius: 10px;
+            transition: width 2s ease-in-out;
+        }
+        
+        /* أنيميشن الخلفية */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        .lantern {
+            position: absolute;
+            font-size: 24px;
+            color: var(--accent-gold);
+            animation: float 8s infinite ease-in-out;
+            filter: drop-shadow(0 0 10px rgba(255, 204, 0, 0.5));
+        }
+        
+        .moon {
+            position: absolute;
+            font-size: 80px;
+            color: var(--accent-gold);
+            animation: moonFloat 20s infinite linear;
+            opacity: 0.7;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+        
+        @keyframes moonFloat {
+            0% { transform: translate(-50px, -50px) rotate(0deg); }
+            100% { transform: translate(calc(100vw + 50px), calc(100vh + 50px)) rotate(360deg); }
+        }
+        
+        /* شريط حالة السيرفر */
+        .server-status {
+            background: var(--gradient-purple);
+            padding: 12px 0;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-gold);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .status-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 0 10px;
+        }
+        
+        .status-badge {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: 1.3rem;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 25px var(--accent-gold);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ramadan-countdown {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 25px var(--accent-gold); 
+            }
+            50% { 
+                transform: scale(1.05); 
+                box-shadow: 0 0 35px var(--accent-gold); 
+            }
+        }
+        
+        /* قائمة التنقل */
+        .nav-container {
+            background: rgba(20, 10, 40, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 204, 0, 0.2);
+        }
+        
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .nav-btn {
+            background: rgba(90, 45, 140, 0.7);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 160px;
+            justify-content: center;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+        
+        .nav-btn:hover {
+            background: var(--primary-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(90, 45, 140, 0.5);
+        }
+        
+        .nav-btn.active {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            box-shadow: 0 0 20px var(--accent-gold);
+            transform: translateY(-2px);
+        }
+        
+        /* الهيدر الرئيسي */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(to bottom, rgba(10, 5, 32, 0.9), rgba(30, 15, 60, 0.7));
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--accent-gold);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 204, 0, 0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 70% 70%, rgba(90, 45, 140, 0.1) 0%, transparent 50%);
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255, 204, 0, 0.4);
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+        
+        .season {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+        }
+        
+        .server-status-text {
+            font-size: 1.2rem;
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid #ff6b6b;
+            animation: statusPulse 3s infinite;
+        }
+        
+        @keyframes statusPulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #d0d0ff;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 204, 0, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* المحتوى الرئيسي */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-gold);
+        }
+        
+        .section:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent-gold);
+        }
+        
+        .section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--accent-gold);
+        }
+        
+        /* قسم الأخبار */
+        .news-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .news-card {
+            background: linear-gradient(135deg, rgba(60, 30, 100, 0.9), rgba(40, 20, 70, 0.9));
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid rgba(255, 204, 0, 0.3);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--accent-gold);
+        }
+        
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent-gold);
+        }
+        
+        .news-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .news-icon {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 0 20px var(--accent-gold);
+            flex-shrink: 0;
+        }
+        
+        .news-content h3 {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        
+        .news-content p {
+            color: #e0e0ff;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .news-date {
+            color: var(--accent-gold);
+            font-size: 1rem;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        /* قسم القوانين */
+        .laws-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .law-tab {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            padding: 15px 25px;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            flex: 1;
+            min-width: 170px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .law-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .law-tab:hover::before {
+            left: 100%;
+        }
+        
+        .law-tab:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .law-tab.active {
+            box-shadow: 0 0 25px currentColor;
+            transform: translateY(-3px);
+            border-color: currentColor;
+        }
+        
+        .law-tab.green { color: var(--green-law); }
+        .law-tab.yellow { color: var(--yellow-law); }
+        .law-tab.blue { color: var(--blue-law); }
+        .law-tab.purple { color: var(--purple-law); }
+        .law-tab.red { color: var(--red-law); }
+        
+        .laws-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .laws-content.active {
+            display: block;
+        }
+        
+        .law-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            border-left: 5px solid;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .law-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: currentColor;
+            opacity: 0.1;
+        }
+        
+        .law-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .law-number {
+            font-weight: 800;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .law-text {
+            color: #e0e0ff;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            padding-right: 10px;
+        }
+        
+        .law-red {
+            animation: redPulse 3s infinite;
+            border-color: var(--red-law) !important;
+        }
+        
+        @keyframes redPulse {
+            0%, 100% { 
+                box-shadow: 0 0 10px rgba(231, 76, 60, 0.3); 
+            }
+            50% { 
+                box-shadow: 0 0 25px rgba(231, 76, 60, 0.8); 
+            }
+        }
+        
+        /* قسم الدعم */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .admin-card {
+            background: linear-gradient(135deg, rgba(90, 45, 140, 0.9), rgba(60, 30, 100, 0.9));
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 2px solid rgba(255, 204, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .admin-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-gold);
+        }
+        
+        .admin-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .admin-icon {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 25px var(--accent-gold);
+            transition: all 0.3s;
+        }
+        
+        .admin-card:hover .admin-icon {
+            transform: rotateY(180deg);
+            box-shadow: 0 0 35px var(--accent-gold);
+        }
+        
+        .admin-name {
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        
+        .admin-number {
+            direction: ltr;
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: block;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .admin-number:hover {
+            background: rgba(0, 0, 0, 0.6);
+            border-color: var(--accent-gold);
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            width: 100%;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
+        }
+        
+        /* قسم المجتمع */
+        .community-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, rgba(37, 211, 102, 0.15), rgba(30, 15, 60, 0.9));
+            border-radius: 20px;
+            border: 3px solid #25D366;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .community-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(37, 211, 102, 0.1) 0%, transparent 50%);
+        }
+        
+        .community-icon {
+            font-size: 5rem;
+            color: #25D366;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 25px #25D366);
+            animation: whatsappPulse 2s infinite;
+        }
+        
+        .community-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 18px 40px;
+            border-radius: 35px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-top: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+        
+        .community-btn:hover {
+            background: #128C7E;
+            transform: scale(1.08);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+        
+        @keyframes whatsappPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* الفوتر */
+        footer {
+            background: linear-gradient(to top, rgba(10, 5, 32, 0.97), rgba(30, 15, 60, 0.95));
+            padding: 50px 20px 30px;
+            margin-top: 60px;
+            border-top: 3px solid var(--accent-gold);
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(255, 204, 0, 0.05) 0%, transparent 50%);
+        }
+        
+        .founders-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .founder-card {
+            background: rgba(255, 204, 0, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255, 204, 0, 0.3);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .founder-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 15px 35px rgba(255, 204, 0, 0.2);
+        }
+        
+        .founder-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--accent-gold);
+        }
+        
+        .founder-name {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        
+        .founder-role {
+            color: #aaa;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .founder-desc {
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px 0;
+        }
+        
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        
+        .tech-badge:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+            border-color: var(--accent-gold);
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            color: #aaa;
+            margin-top: 30px;
+            font-size: 1rem;
+            line-height: 1.8;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* تحسينات للجوال */
+        @media (max-width: 768px) {
+            .loader-logo { font-size: 2.5rem; }
+            .logo { font-size: 2.5rem; }
+            .season { font-size: 1.4rem; }
+            .nav-menu { flex-direction: column; }
+            .nav-btn { min-width: 100%; margin-bottom: 5px; }
+            .section { padding: 20px; margin-bottom: 30px; }
+            .status-badge { font-size: 1.1rem; padding: 6px 20px; }
+            .ramadan-countdown { font-size: 1rem; }
+            .support-grid { grid-template-columns: 1fr; }
+            .law-tab { min-width: 100%; }
+            .admin-icon { width: 60px; height: 60px; font-size: 1.8rem; }
+            .community-icon { font-size: 4rem; }
+            .community-btn { padding: 15px 30px; font-size: 1.1rem; }
+            .founders-section { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.5rem; }
+            .news-icon { width: 50px; height: 50px; font-size: 1.5rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .logo { font-size: 2rem; }
+            .section-title { font-size: 1.3rem; }
+            .admin-card { padding: 20px; }
+            .law-tab { padding: 12px 15px; font-size: 0.9rem; }
+            .tech-badge { padding: 8px 15px; font-size: 0.8rem; }
+            .news-content h3 { font-size: 1.3rem; }
+            .news-content p { font-size: 1rem; }
+            .server-status-text { font-size: 1rem; padding: 8px 15px; }
+        }
+        
+        /* أنيميشن الفيدإن */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="loader" id="loader">
+        <div class="loader-logo">RAMADAN CRAFT</div>
+        <div class="season">الموسم الأول S1</div>
+        <div class="loader-bar">
+            <div class="loader-progress" id="loaderProgress"></div>
+        </div>
+        <p style="margin-top: 20px; color: #aaa;">جاري تحميل تجربة رمضان كرافت...</p>
+    </div>
+    
+    <!-- أنيميشن الخلفية -->
+    <div class="background-animation" id="backgroundAnimation"></div>
+    
+    <!-- حالة السيرفر -->
+    <div class="server-status">
+        <div class="status-content">
+            <div class="status-badge">
+                <i class="fas fa-tools"></i> قيد الإنشاء
+            </div>
+            <div class="ramadan-countdown" id="ramadanTimer">
+                <i class="fas fa-calendar-star"></i> 
+                رمضان يبدأ بعد: <span id="ramadanDays">14</span> يوم
+            </div>
+        </div>
+    </div>
+    
+    <!-- قائمة التنقل -->
+    <div class="nav-container">
+        <div class="nav-menu">
+            <button class="nav-btn active" data-target="news">
+                <i class="fas fa-newspaper"></i> الأخبار
+            </button>
+            <button class="nav-btn" data-target="laws">
+                <i class="fas fa-book"></i> القوانين
+            </button>
+            <button class="nav-btn" data-target="support">
+                <i class="fas fa-headset"></i> الدعم الفني
+            </button>
+            <button class="nav-btn" data-target="community">
+                <i class="fab fa-whatsapp"></i> المجتمع
+            </button>
+            <button class="nav-btn" data-target="founders">
+                <i class="fas fa-crown"></i> المؤسسين
+            </button>
+        </div>
+    </div>
+    
+    <!-- الهيدر الرئيسي -->
+    <div class="hero">
+        <h1 class="logo">رمضان كرافت</h1>
+        <div class="season">S1 - الموسم الأول</div>
+        <div class="server-status-text">
+            <i class="fas fa-hammer"></i> السيرفر قيد الإنشاء والتطوير
+        </div>
+        <p class="tagline">
+            أول سيرفر ماين كرافت رمضاني حصري يجمع بين المتعة والتحدي في جو إسلامي راقي، 
+            تم تطويره بأكثر من 70 لغة برمجة لضمان تجربة لعب استثنائية
+        </p>
+    </div>
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="container" id="mainContent" style="display: none;">
+        <!-- قسم الأخبار -->
+        <section id="news" class="section active">
+            <h2 class="section-title">
+                <i class="fas fa-bullhorn"></i> أخبار السيرفر
+            </h2>
+            <div class="news-section">
+                <div class="news-card">
+                    <div class="news-header">
+                        <div class="news-icon">
+                            <i class="fas fa-hammer"></i>
+                        </div>
+                        <div>
+                            <h3>جاري العمل على السيرفر</h3>
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <p>نعمل حالياً على تطوير وتحضير سيرفر رمضان كرافت S1 لتقديم تجربة لعب فريدة ومميزة تناسب أجواء شهر رمضان المبارك.</p>
+                        <p>يشمل التطوير: بناء أنظمة اقتصادية متقدمة، تصميم فعاليات رمضانية حصرية، تطوير أنظمة الحماية، وبناء مجتمع إسلامي راقي.</p>
+                        <p>السيرفر سيتم إطلاقه بالتزامن مع بداية شهر رمضان المبارك، حيث سيتم الإعلان عن التاريخ المحدد قريباً.</p>
+                        <p><strong>الحالة الحالية:</strong> السيرفر قيد الإنشاء - رمضان لم يأتِ بعد (باقي 14 يوم)</p>
+                        <div class="news-date">
+                            <i class="far fa-calendar-alt"></i> آخر تحديث: 15 شعبان 1445
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم القوانين -->
+        <section id="laws" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-gavel"></i> دستور السيرفر (50 قانون)
+            </h2>
+            
+            <div class="laws-tabs">
+                <button class="law-tab green active" data-tab="ethics">
+                    <i class="fas fa-handshake"></i> الأخلاقيات
+                </button>
+                <button class="law-tab yellow" data-tab="building">
+                    <i class="fas fa-home"></i> البناء
+                </button>
+                <button class="law-tab blue" data-tab="technical">
+                    <i class="fas fa-code"></i> النزاهة
+                </button>
+                <button class="law-tab purple" data-tab="economy">
+                    <i class="fas fa-coins"></i> الاقتصاد
+                </button>
+                <button class="law-tab red" data-tab="social">
+                    <i class="fas fa-users"></i> التواصل
+                </button>
+            </div>
+            
+            <div id="lawsContent"></div>
+        </section>
+        
+        <!-- قسم الدعم الفني -->
+        <section id="support" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-phone-alt"></i> الدعم الفني المباشر
+            </h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #d0d0ff; font-size: 1.1rem;">
+                للتواصل المباشر مع إدارة السيرفر عبر الواتساب (24/7)
+            </p>
+            
+            <div class="support-grid">
+                <div class="admin-card">
+                    <div class="admin-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 class="admin-name">الإدارة الأولى</h3>
+                    <span class="admin-number">+966 50 767 8776</span>
+                    <a href="https://wa.me/966507678776" class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+                    </a>
+                </div>
+                
+                <div class="admin-card">
+                    <div class="admin-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="admin-name">الإدارة الثانية</h3>
+                    <span class="admin-number">+966 53 245 8849</span>
+                    <a href="https://wa.me/966532458849" class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+                    </a>
+                </div>
+                
+                <div class="admin-card">
+                    <div class="admin-icon">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <h3 class="admin-name">الإدارة الثالثة</h3>
+                    <span class="admin-number">+966 05 003 70982</span>
+                    <a href="https://wa.me/9660500370982" class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم المجتمع -->
+        <section id="community" class="section">
+            <h2 class="section-title">
+                <i class="fab fa-whatsapp"></i> انضم إلى مجتمعنا
+            </h2>
+            
+            <div class="community-card">
+                <div class="community-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3 style="color: white; margin-bottom: 20px; font-size: 1.8rem;">
+                    قروب الواتساب الرسمي
+                </h3>
+                <p style="color: #d0d0ff; line-height: 1.8; font-size: 1.1rem; max-width: 800px; margin: 0 auto;">
+                    انضم إلى مجتمعنا النشط على الواتساب لتكون أول من يعرف عن التحديثات، الفعاليات الحصرية، المسابقات الرمضانية، وآخر أخبار السيرفر.
+                    <br><br>
+                    في القروب: تحديثات مباشرة، مسابقات يومية، جوائز قيمة، ودعم فني سريع.
+                </p>
+                <a href="https://chat.whatsapp.com/BCSWD6eyjHz96Py8ZlaSGl" class="community-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> انضم الآن إلى القروب الرسمي
+                </a>
+            </div>
+        </section>
+        
+        <!-- قسم المؤسسين -->
+        <section id="founders" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-crown"></i> مؤسسو السيرفر
+            </h2>
+            
+            <div class="founders-section">
+                <div class="founder-card">
+                    <div class="founder-name">نواف</div>
+                    <div class="founder-role">المؤسس والمطور الرئيسي</div>
+                    <p class="founder-desc">
+                        المسؤول عن تطوير السيرفر بالكامل وتصميم الأنظمة التقنية المتقدمة باستخدام أكثر من 70 لغة برمجة لتقديم أفضل تجربة للمستخدمين.
+                    </p>
+                </div>
+                
+                <div class="founder-card">
+                    <div class="founder-name">عبدالله</div>
+                    <div class="founder-role">نائب المؤسس</div>
+                    <p class="founder-desc">
+                        المسؤول عن إدارة المجتمع، تنظيم الفعاليات الرمضانية، وضمان تجربة لعب ممتعة ومنظمة لجميع اللاعبين.
+                    </p>
+                </div>
+                
+                <div class="founder-card">
+                    <div class="founder-name">عبدالملك</div>
+                    <div class="founder-role">مؤسس الفكرة والمراجع</div>
+                    <p class="founder-desc">
+                        صاحب فكرة السيرفر الرمضاني ومصمم القوانين والأنظمة، المسؤول عن المراجعة النهائية وضمان الجودة.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="tech-badges">
+                <span class="tech-badge"><i class="fab fa-html5"></i> HTML5</span>
+                <span class="tech-badge"><i class="fab fa-css3-alt"></i> CSS3</span>
+                <span class="tech-badge"><i class="fab fa-js"></i> JavaScript</span>
+                <span class="tech-badge"><i class="fab fa-python"></i> Python</span>
+                <span class="tech-badge"><i class="fab fa-java"></i> Java</span>
+                <span class="tech-badge"><i class="fas fa-code"></i> C++</span>
+                <span class="tech-badge"><i class="fab fa-php"></i> PHP</span>
+                <span class="tech-badge"><i class="fab fa-node-js"></i> Node.js</span>
+                <span class="tech-badge"><i class="fas fa-database"></i> MySQL</span>
+                <span class="tech-badge"><i class="fab fa-git-alt"></i> Git</span>
+                <span class="tech-badge">+70 لغة أخرى</span>
+            </div>
+        </section>
+    </div>
+    
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                جميع الحقوق محفوظة © 2024-2026 رمضان كرافت S1 | 
+                تم التطوير بأكثر من 70 لغة برمجة لضمان أفضل تجربة للمستخدمين<br>
+                هذا السيرفر حصري ولا يسمح بنسخ أو تقليد أي من محتوياته أو أنظمته
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // بدء شاشة التحميل
+            startLoader();
+            
+            // تهيئة جميع الوظائف بعد التحميل
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                document.getElementById('mainContent').style.display = 'block';
+                
+                // إنشاء الخلفية المتحركة
+                createBackground();
+                
+                // تهيئة التنقل بين الأقسام
+                initNavigation();
+                
+                // تحميل القوانين
+                loadLaws();
+                
+                // تهيئة أنيميشن التمرير
+                initScrollAnimation();
+                
+                // تحديث حالة رمضان
+                updateRamadanStatus();
+            }, 2500);
+        });
+        
+        // شاشة التحميل
+        function startLoader() {
+            const progressBar = document.getElementById('loaderProgress');
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                } else {
+                    width += Math.random() * 15 + 5;
+                    if (width > 100) width = 100;
+                    progressBar.style.width = width + '%';
+                }
+            }, 100);
+        }
+        
+        // إنشاء الخلفية المتحركة
+        function createBackground() {
+            const container = document.getElementById('backgroundAnimation');
+            
+            // إضافة النجوم
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const size = Math.random() * 4 + 1;
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                star.style.animationDuration = `${Math.random() * 4 + 2}s`;
+                
+                container.appendChild(star);
+            }
+            
+            // إضافة الفوانيس
+            for (let i = 0; i < 10; i++) {
+                const lantern = document.createElement('div');
+                lantern.className = 'lantern';
+                lantern.innerHTML = '🪔';
+                
+                const x = Math.random() * 90 + 5;
+                const y = Math.random() * 80 + 10;
+                
+                lantern.style.left = `${x}%`;
+                lantern.style.top = `${y}%`;
+                lantern.style.animationDelay = `${Math.random() * 8}s`;
+                lantern.style.fontSize = `${Math.random() * 15 + 25}px`;
+                
+                container.appendChild(lantern);
+            }
+            
+            // إضافة القمر
+            const moon = document.createElement('div');
+            moon.className = 'moon';
+            moon.innerHTML = '🌙';
+            moon.style.left = '10%';
+            moon.style.top = '10%';
+            container.appendChild(moon);
+        }
+        
+        // تحديث حالة رمضان
+        function updateRamadanStatus() {
+            // تاريخ رمضان التقريبي (باقي 14 يوم كما طلبت)
+            const ramadanStart = new Date();
+            ramadanStart.setDate(ramadanStart.getDate() + 14);
+            
+            const today = new Date();
+            const diffTime = ramadanStart - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            const timerElement = document.getElementById('ramadanTimer');
+            const daysElement = document.getElementById('ramadanDays');
+            
+            daysElement.textContent = diffDays;
+            
+            if (diffDays > 0) {
+                timerElement.innerHTML = `
+                    <i class="fas fa-calendar-star"></i> 
+                    رمضان يبدأ بعد: <span id="ramadanDays">${diffDays}</span> يوم
+                `;
+            } else if (diffDays === 0) {
+                timerElement.innerHTML = `
+                    <i class="fas fa-calendar-star"></i> 
+                    رمضان كريم! السيرفر يبدأ اليوم
+                `;
+                document.querySelector('.status-badge').innerHTML = `
+                    <i class="fas fa-rocket"></i> يبدأ اليوم
+                `;
+                document.querySelector('.status-badge').style.background = '#27ae60';
+            } else {
+                timerElement.innerHTML = `
+                    <i class="fas fa-calendar-star"></i> 
+                    رمضان كريم! السيرفر يعمل الآن
+                `;
+                document.querySelector('.status-badge').innerHTML = `
+                    <i class="fas fa-play-circle"></i> يعمل الآن
+                `;
+                document.querySelector('.status-badge').style.background = '#27ae60';
+            }
+        }
+        
+        // التنقل بين الأقسام
+        function initNavigation() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const sections = document.querySelectorAll('.section');
+            
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    
+                    // تحديث الأزرار النشطة
+                    navButtons.forEach(btn => {
+                        btn.classList.remove('active');
+                        btn.style.background = 'rgba(90, 45, 140, 0.7)';
+                    });
+                    
+                    this.classList.add('active');
+                    this.style.background = 'var(--accent-gold)';
+                    
+                    // إخفاء جميع الأقسام
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        section.style.display = 'none';
+                    });
+                    
+                    // إظهار القسم المطلوب
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.style.display = 'block';
+                        setTimeout(() => {
+                            targetSection.classList.add('active');
+                        }, 50);
+                        
+                        // التمرير للنصف العلوي للقسم
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 120,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // إظهار القسم النشط عند التحميل
+            setTimeout(() => {
+                document.querySelector('.nav-btn.active').click();
+            }, 100);
+        }
+        
+        // تحميل القوانين
+        function loadLaws() {
+            const laws = {
+                ethics: [
+                    {text: "الاحترام المتبادل: يمنع السب أو الشتم بجميع أشكاله", red: false},
+                    {text: "منع التنمر: يمنع السخرية من اللاعبين أو مضايقتهم", red: false},
+                    {text: "منع العنصرية: أي كلام عنصري أو طائفي يؤدي لـ (باند نهائي) 🔴", red: true},
+                    {text: "انتحال الشخصية: يمنع ادعاء أنك من الإدارة", red: false},
+                    {text: "الخصوصية: يمنع نشر أي معلومات شخصية عن اللاعبين", red: false},
+                    {text: "احترام أوقات الصلاة: يمنع إزعاج اللاعبين وقت الصلاة", red: false},
+                    {text: "منع الكلام السياسي: السيرفر للألعاب فقط، يمنع الحديث في السياسة", red: false},
+                    {text: "نشر الإشاعات: يمنع نشر أخبار كاذبة عن السيرفر أو الإدارة", red: false},
+                    {text: "الروح الرياضية: تقبل الخسارة في الفعاليات والحروب", red: false},
+                    {text: "المنشن المزعج: يمنع تكرار المنشن للإدارة دون سبب طارئ", red: false}
+                ],
+                building: [
+                    {text: "منع التخريب (Griefing): كسر بناء غيرك عقوبته (باند نهائي) 🔴", red: true},
+                    {text: "منع السرقة: أخذ أي غرض من صندوق لاعب آخر ممنوع تماماً", red: false},
+                    {text: "مسافات البناء: يجب ترك مسافة لا تقل عن 100 بلوكة عن جارك ما لم يأذن لك", red: false},
+                    {text: "المباني المسيئة: يمنع بناء أي أشكال غير لائقة", red: false},
+                    {text: "تخريب الطبيعة: يمنع ترك الشجر معلقاً أو تخريب شكل الأرض بشكل عشوائي", red: false},
+                    {text: "حفر الـ Chunks: يمنع حفر مساحات عملاقة تسبب لاق للسيرفر", red: false},
+                    {text: "حماية الحيوانات: يمنع قتل حيوانات اللاعبين الآخرين", red: false},
+                    {text: "البناء في السبوان: يمنع البناء في منطقة السبوان إلا بإذن الإدارة", red: false},
+                    {text: "اللوحات المستفزة (Signs): يمنع كتابة رسائل مسيئة على اللوحات", red: false},
+                    {text: "الاستيلاء على الأراضي: يمنع تسييج أرض واسعة دون البدء بالبناء فيها", red: false}
+                ],
+                technical: [
+                    {text: "منع الهاكات: استخدام أي نوع من الهاكات (Killaura, Fly) عقوبته (باند نهائي) 🔴", red: true},
+                    {text: "مود الـ X-ray: استخدامه لكشف الموارد ممنوع تماماً ويعرضك للشطب", red: false},
+                    {text: "استغلال الثغرات: أي ثغرة (Glitch) تجدها يجب إبلاغ الإدارة عنها فوراً", red: false},
+                    {text: "آلات اللاق: يمنع بناء آلات ريدستون ضخمة تعمل 24 ساعة دون توقف", red: false},
+                    {text: "الهروب من القتال (Combat Log): الخروج من السيرفر أثناء القتال يعرضك للعقوبة", red: false},
+                    {text: "الـ Auto Clicker: يمنع استخدامه في القتال أو المزارع", red: false},
+                    {text: "تخطي الحدود: يمنع محاولة الخروج عن حدود الخريطة (World Border)", red: false},
+                    {text: "المزارع العشوائية: يمنع ترك مزارع الموبات تعمل بشكل يراكم الكائنات ويسبب لاق", red: false},
+                    {text: "الـ AFK Fishing: يمنع استخدام مودات الصيد التلقائي", red: false},
+                    {text: "تغيير نسخة اللعبة: يمنع الدخول بنسخ غير متوافقة تسبب مشاكل تقنية", red: false}
+                ],
+                economy: [
+                    {text: "حرق الأسعار: يمنع بيع الأغراض بسعر أقل بكثير من سعر السوق الرسمي", red: false},
+                    {text: "الاحتيال التجاري: الكذب في الصفقات التجارية يعرضك للسجن", red: false},
+                    {text: "بيع الرتب: يمنع بيع رتبك أو مميزاتك مقابل موارد داخل اللعبة", red: false},
+                    {text: "عملة السيرفر: التعامل يكون بالعملة الرسمية المحددة فقط", red: false},
+                    {text: "المحلات التجارية: يجب الالتزام بالمساحة المخصصة لمحلك في السوق", red: false},
+                    {text: "منع الاحتكار: يمنع شراء كل كميات مورد معين للتحكم بسعره", red: false},
+                    {text: "المزادات: يمنع المزايدة الوهمية لرفع السعر دون نية الشراء", red: false},
+                    {text: "سرقة المتاجر: أي محاولة لسرقة متجر لاعب آخر عقوبتها شديدة", red: false},
+                    {text: "الديون: الإدارة غير مسؤولة عن الديون الشخصية بين اللاعبين", red: false},
+                    {text: "التجارة الخارجية: يمنع بيع موارد السيرفر مقابل مال حقيقي (باند نهائي) 🔴", red: true}
+                ],
+                social: [
+                    {text: "منع الإعلانات: يمنع نشر روابط سيرفرات أخرى نهائياً (باند نهائي) 🔴", red: true},
+                    {text: "السبام (Spam): يمنع تكرار الرسائل في الشات أو الواتساب", red: false},
+                    {text: "روابط الاختراق: نشر أي رابط مشبوه يؤدي للطرد الفوري", red: false},
+                    {text: "قوانين الواتساب: الالتزام بالأدب داخل قروب الواتساب الرسمي", red: false},
+                    {text: "الدعم الفني: تقديم الشكاوى يكون عبر نظام التذاكر أو الأرقام الرسمية فقط", red: false},
+                    {text: "التسريبات: يمنع نشر أي تحديثات إدارية لم تعلن رسمياً", red: false},
+                    {text: "غرف الصوت: يمنع تشغيل الموسيقى الصاخبة أو إزعاج الناس في الواتساب", red: false},
+                    {text: "طلب الرتب: يمنع الإلحاح بطلب رتبة (Admin) أو (Mod)", red: false},
+                    {text: "تحريض اللاعبين: يمنع تحريض اللاعبين على ترك السيرفر أو التخريب", red: false},
+                    {text: "تحديث القوانين: القوانين قابلة للتغيير حسب قرار الإدارة", red: false}
+                ]
+            };
+            
+            const container = document.getElementById('lawsContent');
+            const tabs = document.querySelectorAll('.law-tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // تحديث التبويبات النشطة
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // عرض القوانين
+                    displayLaws(tabId);
+                });
+            });
+            
+            // عرض التبويب الأول افتراضياً
+            displayLaws('ethics');
+            
+            function displayLaws(tabId) {
+                const lawsList = laws[tabId];
+                let html = `<div class="laws-content active" id="${tabId}-content">`;
+                
+                lawsList.forEach((law, index) => {
+                    const lawClass = law.red ? 'law-item law-red' : 'law-item';
+                    const color = getComputedStyle(document.documentElement).getPropertyValue(`--${tabId}-law`).trim();
+                    
+                    html += `
+                        <div class="${lawClass}" style="border-left-color: ${color};">
+                            <div class="law-number">
+                                <i class="fas fa-hashtag"></i>
+                                القانون ${index + 1}
+                            </div>
+                            <div class="law-text">${law.text}</div>
+                        </div>
+                    `;
+                });
+                
+                html += `</div>`;
+                container.innerHTML = html;
+            }
+        }
+        
+        // أنيميشن التمرير
+        function initScrollAnimation() {
+            const sections = document.querySelectorAll('.section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // تطبيق تأثيرات hover على العناصر
+            const hoverElements = document.querySelectorAll('.admin-card, .news-card, .founder-card, .law-item');
+            hoverElements.forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    this.style.transform = this.classList.contains('law-item') ? 'translateX(10px)' : 'translateY(-8px)';
+                });
+                
+                element.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        }
+    </script>
+</body>
+</html>�ه -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Warnings Log Section (سجلات التحذيرات) - FIXED -->
+            <section id="warnings-log" class="content-section" data-theme="warnings-log">
+                <div class="section-header">
+                    <h2 class="section-title">📋 سجلات التحذيرات</h2>
+                    <p class="section-subtitle">سجل كامل لجميع التحذيرات المعطاة للاعبين في سيرفر NASSCRAFT</p>
+                </div>
+                
+                <div class="rules-container">
+                    <div class="visitors-panel">
+                        <h3 class="visitors-title"><i class="fas fa-history"></i> إحصائيات التحذيرات</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                            <div style="background: rgba(255, 215, 0, 0.1); padding: var(--spacing-md); border-radius: 10px; text-align: center;">
+                                <div style="font-size: 2rem; color: var(--mc-gold);" id="totalWarnings">0</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9rem;">إجمالي التحذيرات</div>
+                            </div>
+                            <div style="background: rgba(255, 140, 0, 0.1); padding: var(--spacing-md); border-radius: 10px; text-align: center;">
+                                <div style="font-size: 2rem; color: #FF8C00;" id="activeWarnings">0</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9rem;">تحذيرات نشطة</div>
+                            </div>
+                            <div style="background: rgba(255, 69, 0, 0.1); padding: var(--spacing-md); border-radius: 10px; text-align: center;">
+                                <div style="font-size: 2rem; color: #FF4500;" id="warningLevelIII">0</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9rem;">مستوى III فما فوق</div>
+                            </div>
+                            <div style="background: rgba(139, 0, 0, 0.1); padding: var(--spacing-md); border-radius: 10px; text-align: center;">
+                                <div style="font-size: 2rem; color: #8B0000;" id="warningLevelV">0</div>
+                                <div style="color: var(--text-secondary); font-size: 0.9rem;">مستوى V</div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-md);">
+                            <button class="card-btn" onclick="refreshWarningsLog()" style="background: var(--mc-blue);">
+                                <i class="fas fa-sync-alt"></i> تحديث
+                            </button>
+                            <button class="card-btn" onclick="exportWarningsLog()" style="background: var(--mc-green);">
+                                <i class="fas fa-download"></i> تصدير
+                            </button>
+                        </div>
+                        
+                        <table class="warnings-table" id="warningsLogTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>اللاعب</th>
+                                    <th>المستوى</th>
+                                    <th>السبب</th>
+                                    <th>المشرف</th>
+                                    <th>التاريخ</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="warningsLogBody">
+                                <!-- سجلات التحذيرات سيتم تحميلها -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Store Section -->
+            <section id="store" class="content-section" data-theme="store">
+                <div class="section-header">
+                    <h2 class="section-title">🛒 المتجر الشامل</h2>
+                    <p class="section-subtitle">40+ عنصر متاح للشراء بالدولار والدايموند في متجر NASSCRAFT</p>
+                </div>
+                
+                <div class="rules-container">
+                    <div class="store-items" id="storeItems">
+                        <!-- المتجر سيتم تحميله -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ranks Section -->
+            <section id="ranks" class="content-section" data-theme="ranks">
+                <div class="section-header">
+                    <h2 class="section-title">💎 نظام الرتب</h2>
+                    <p class="section-subtitle">رتب متدرجة بمميزات وأسعار مختلفة تناسب جميع اللاعبين</p>
+                </div>
+                
+                <div class="rules-container">
+                    <div class="ranks-grid" id="ranksGrid">
+                        <!-- الرتب سيتم تحميلها -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map Section -->
+            <section id="map" class="content-section" data-theme="map">
+                <div class="section-header">
+                    <h2 class="section-title">🗺️ الخريطة التفاعلية</h2>
+                    <p class="section-subtitle">خريطة حية لسيرفر NASSCRAFT تمكنك من استكشاف العالم ومشاهدة المناطق المختلفة</p>
+                </div>
+                
+                <div class="rules-container">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <div class="card-icon">🗺️</div>
+                            <div class="card-content">
+                                <h3>الخريطة التفاعلية الكاملة</h3>
+                                <p>خريطة حية تظهر جميع مناطق السيرفر مع تحديثات فورية.</p>
+                            </div>
+                        </div>
+                        
+                        <div id="mapContent">
+                            <div style="background: rgba(0, 255, 170, 0.1); padding: var(--spacing-lg); border-radius: 10px; text-align: center;">
+                                <div style="font-size: 4rem; margin-bottom: var(--spacing-md);">🗺️</div>
+                                <h3 style="color: var(--mc-blue); margin-bottom: var(--spacing-sm);">خريطة NASSCRAFT</h3>
+                                <p style="color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+                                    تظهر الخريطة جميع المناطق الرئيسية في السيرفر مع تحديثات حية للمواقع
+                                </p>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-md);">
+                                    <div style="background: rgba(255,255,255,0.05); padding: var(--spacing-md); border-radius: 8px;">
+                                        <div style="color: var(--mc-blue); font-weight: bold;">📍 منطقة المدينة</div>
+                                        <div style="color: var(--text-secondary); font-size: 0.9rem;">المنطقة الرئيسية للتجارة والتجمعات</div>
+                                    </div>
+                                    <div style="background: rgba(255,255,255,0.05); padding: var(--spacing-md); border-radius: 8px;">
+                                        <div style="color: var(--mc-blue); font-weight: bold;">🏔️ منطقة الجبال</div>
+                                        <div style="color: var(--text-secondary); font-size: 0.9rem;">مناجم الموارد والمناطق الطبيعية</div>
+                                    </div>
+                                    <div style="background: rgba(255,255,255,0.05); padding: var(--spacing-md); border-radius: 8px;">
+                                        <div style="color: var(--mc-blue); font-weight: bold;">🏰 منطقة القلعة</div>
+                                        <div style="color: var(--text-secondary); font-size: 0.9rem;">المباني التاريخية والدفاعية</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--spacing-lg);">
+                            <h4 style="color: var(--mc-blue); margin-bottom: var(--spacing-md);">✨ فوائد الخريطة:</h4>
+                            <ul class="benefits-list">
+                                <li>استكشاف المناطق الجديدة بسهولة</li>
+                                <li>تحديد مواقع الموارد الهامة</li>
+                                <li>تخطيط رحلات الاستكشاف</li>
+                                <li>مشاهدة مواقع اللاعبين الآخرين</li>
+                                <li>اكتشاف المناطق الآمنة</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Events Section -->
+            <section id="events" class="content-section" data-theme="events">
+                <div class="section-header">
+                    <h2 class="section-title">🎉 الفعاليات والحفلات</h2>
+                    <p class="section-subtitle">فعاليات أسبوعية وشهرية مع جوائز قيمة لجميع اللاعبين</p>
+                </div>
+                
+                <div class="rules-container">
+                    <div class="rules-grid" id="eventsGrid">
+                        <div class="rule-card">
+                            <div class="rule-number">1</div>
+                            <h3 class="rule-title">مسابقة البناء الأسبوعية 🏗️</h3>
+                            <p class="rule-desc">مسابقة بناء مع موضوع مختلف كل أسبوع. تقديم إبداعاتك واربح جوائز قيّمة!</p>
+                            <p class="rule-penalty">الجائزة: 50,000 عملة + رتبة أسبوعية</p>
+                        </div>
+                        
+                        <div class="rule-card">
+                            <div class="rule-number">2</div>
+                            <h3 class="rule-title">بطولة PvP الشهرية ⚔️</h3>
+                            <p class="rule-desc">بطولة قتال شهرية بين اللاعبين. شارك وأثبت مهارتك في القتال!</p>
+                            <p class="rule-penalty">الجائزة: 100,000 عملة + أدوات نادرة</p>
+                        </div>
+                        
+                        <div class="rule-card">
+                            <div class="rule-number">3</div>
+                            <h3 class="rule-title">حفلة نهاية الأسبوع 🎪</h3>
+                            <p class="rule-desc">حفلة أسبوعية مع ألعاب وتحديات ومفاجآت لكل المشاركين.</p>
+                            <p class="rule-penalty">الجائزة: هدايا عشوائية + جوائز مفاجئة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h4 style="color: var(--mc-red); margin-bottom: var(--spacing-md);">🔥 فوائد المشاركة في الفعاليات:</h4>
+                        <ul class="benefits-list">
+                            <li>ربح جوائز قيمة وعملات مجانية</li>
+                            <li>تحسين مهاراتك في اللعبة</li>
+                            <li>التعرف على لاعبين جدد</li>
+                            <li>زيادة المتعة والتنوع في اللعب</li>
+                            <li>فرصة الظهور في قائمة المتصدرين</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Auction Section -->
+            <section id="auction" class="content-section" data-theme="auction">
+                <div class="section-header">
+                    <h2 class="section-title">⚖️ سوق المزادات</h2>
+                    <p class="section-subtitle">بيع وشراء العناصر النادرة في سوق المزادات المتطور</p>
+                </div>
+                
+                <div class="rules-container">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <div class="card-icon">⚖️</div>
+                            <div class="card-content">
+                                <h3>سوق المزادات المتقدم</h3>
+                                <p>مكان لبيع وشراء العناصر النادرة بين اللاعبين بأمان وموثوقية.</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--spacing-md);">
+                            <h4 style="color: #5555FF; margin-bottom: var(--spacing-sm);">📊 كيفية العمل:</h4>
+                            <ol style="color: var(--text-secondary); padding-right: 20px; line-height: 1.8;">
+                                <li>عرض العنصر للبيع في السوق</li>
+                                <li>تحديد سعر البدء ومدة المزاد</li>
+                                <li>اللاعبون الآخرون يقدمون عروضهم</li>
+                                <li>الفائز يحصل على العنصر عند انتهاء المزاد</li>
+                                <li>الدفع آمن ومضمون من خلال النظام</li>
+                            </ol>
+                        </div>
+                        
+                        <div style="margin-top: var(--spacing-lg);">
+                            <h4 style="color: #5555FF; margin-bottom: var(--spacing-md);">💎 فوائد سوق المزادات:</h4>
+                            <ul class="benefits-list">
+                                <li>بيع العناصر النادرة بأعلى سعر</li>
+                                <li>شراء عناصر نادرة بأسعار مناسبة</li>
+                                <li>نظام آمن ومضمون للدفع</li>
+                                <li>فرصة ربح عملات إضافية</li>
+                                <li>تنشيط الاقتصاد الداخلي للسيرفر</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blacklist Section -->
+            <section id="blacklist" class="content-section" data-theme="blacklist">
+                <div class="section-header">
+                    <h2 class="section-title">🚫 القائمة السوداء</h2>
+                    <p class="section-subtitle">لاعبون محظورون بسبب مخالفات جسيمة في سيرفر NASSCRAFT</p>
+                </div>
+                
+                <div class="rules-container">
+                    <div class="visitors-panel">
+                        <h3 class="visitors-title"><i class="fas fa-ban"></i> اللاعبون المحظورون</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-md);">
+                            <!-- القائمة السوداء سيتم تحميلها -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Court Section -->
+            <section id="court" class="content-section" data-theme="court">
+                <div class="section-header">
+                    <h2 class="section-title">🏛️ محكمة NASSCRAFT</h2>
+                    <p class="section-subtitle">نظام عدالة متكامل لحل النزاعات والظلامات بين اللاعبين</p>
+                </div>
+                
+                <div class="rules-container">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <div class="card-icon">⚖️</div>
+                            <div class="card-content">
+                                <h3>نظام المحكمة المتكامل</h3>
+                                <p>مكان لتقديم الشكاوى والنزاعات بين اللاعبين ليتم حلها بإنصاف وعدالة.</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--spacing-md);">
+                            <h4 style="color: #AA55FF; margin-bottom: var(--spacing-sm);">📝 كيفية تقديم قضية:</h4>
+                            <ol style="color: var(--text-secondary); padding-right: 20px; line-height: 1.8;">
+                                <li>تقديم طلب قضية مع ذكر الأدلة</li>
+                                <li>مراجعة الطلب من قبل المحكمة</li>
+                                <li>استدعاء الطرفين للاستماع لوجهات النظر</li>
+                                <li>إصدار الحكم بناءً على الأدلة واللوائح</li>
+                                <li>تنفيذ القرار من قبل الإدارة</li>
+                            </ol>
+                        </div>
+                        
+                        <div style="margin-top: var(--spacing-lg);">
+                            <h4 style="color: #AA55FF; margin-bottom: var(--spacing-md);">✨ فوائد نظام المحكمة:</h4>
+                            <ul class="benefits-list">
+                                <li>حل النزاعات بإنصاف وعدالة</li>
+                                <li>الحفاظ على حقوق جميع اللاعبين</li>
+                                <li>منع الظلم والاستبداد</li>
+                                <li>توفير بيئة لعب آمنة للجميع</li>
+                                <li>تعزيز الثقة في نظام السيرفر</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Guides Section -->
+            <section id="guides" class="content-section" data-theme="guides">
+                <div class="section-header">
+                    <h2 class="section-title">📚 دليل اللاعب الشامل</h2>
+                    <p class="section-subtitle">كل ما تحتاجه لبدء رحلتك في سيرفر NASSCRAFT</p>
+                </div>
+                
+                <div class="rules-container">
+                    <div class="rules-grid" id="guidesGrid">
+                        <!-- الدليل سيتم تحميله -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vote Section -->
+            <section id="vote" class="content-section" data-theme="vote">
+                <div class="section-header">
+                    <h2 class="section-title">🗳️ التصويت للسيرفر</h2>
+                    <p class="section-subtitle">صوّت لسيرفر NASSCRAFT واحصل على مكافآت مجانية!</p>
+                </div>
+                
+                <div class="rules-container">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <div class="card-icon">🗳️</div>
+                            <div class="card-content">
+                                <h3>التصويت اليومي</h3>
+                                <p>صوّت لسيرفر NASSCRAFT على مواقع التصويت الشهيرة واربح مكافآت مجانية كل يوم!</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--spacing-md);">
+                            <h4 style="color: #FF8800; margin-bottom: var(--spacing-sm);">🎁 مكافآت التصويت:</h4>
+                            <ul style="color: var(--text-secondary); list-style: none; padding-right: 0;">
+                                <li style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                    <span style="color: var(--mc-gold); font-weight: bold;">5,000 عملة</span> لكل موقع تصويت
+                                </li>
+                                <li style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                    <span style="color: var(--mc-gold); font-weight: bold;">فرصة ربح رتبة VIP</span> عند التصويت 7 أيام متتالية
+                                </li>
+                                <li style="padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                    <span style="color: var(--mc-gold); font-weight: bold;">هدايا عشوائية</span> يومية للمتصويتين
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div style="margin-top: var(--spacing-lg);">
+                            <h4 style="color: #FF8800; margin-bottom: var(--spacing-md);">🔥 فوائد التصويت:</h4>
+                            <ul class="benefits-list">
+                                <li>مكافآت مجانية يومية</li>
+                                <li>مساعدة السيرفر على النمو</li>
+                                <li>زيادة شهرة السيرفر</li>
+                                <li>جذب لاعبين جدد</li>
+                                <li>فرصة ربح رتب خاصة</li>
+                            </ul>
+                        </div>
+                        
+                        <button class="buy-btn" onclick="voteNow()" style="margin-top: var(--spacing-md);">
+                            <i class="fas fa-vote-yea"></i> تصويت الآن
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div>
+                        <div class="footer-logo">NASSCRAFT</div>
+                        <p style="color: var(--text-secondary);">
+                            سيرفر ماين كرافت عربي بلمسة سعودية<br>
+                            الإصدار الملكي 2026
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: var(--mc-gold); margin-bottom: var(--spacing-sm);">🌐 معلومات الاتصال</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                            • IP: <span id="footerIP">play.nasscraft.com</span><br>
+                            • إصدار: Java/Bedrock<br>
+                            • حالة: <span id="footerStatus">نشط</span>
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: var(--mc-gold); margin-bottom: var(--spacing-sm);">⚡ مميزات سريعة</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                            • <span id="footerPlayers">28</span> لاعب متصل<br>
+                            • 40+ عنصر في المتجر<br>
+                            • نظام تحذيرات متطور
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="footer-copyright">
+                    © 2026 NASSCRAFT | جميع الحقوق محفوظة<br>
+                    <small style="color: var(--text-muted);">
+                        المالك: نواف | النائب: نائب الملوك | الإصدار الملكي الكامل
+                    </small>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Content Editor Modal -->
+    <div class="control-panel" id="contentEditorPanel">
+        <div class="panel-header">
+            <h2 class="panel-title">📝 محرر المحتوى</h2>
+            <button class="panel-close" onclick="hidePanel('contentEditorPanel')">إغلاق</button>
+        </div>
+        
+        <div class="panel-grid">
+            <div class="control-card">
+                <h3 class="card-title"><i class="fas fa-edit"></i> تعديل المحتوى</h3>
+                <div id="editorContent">
+                    <!-- المحتوى الذي يتم تعديله -->
+                </div>
+                <textarea class="editor-textarea" id="contentEditor" placeholder="أدخل المحتوى الجديد هنا..."></textarea>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="card-btn" onclick="saveEditedContent()" style="background: var(--mc-green);">حفظ</button>
+                    <button class="card-btn" onclick="cancelEdit()">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ======================
+        // SYSTEM CONFIGURATION
+        // ======================
+        
+        // 🔐 كلمات السر السرية
+        const SECRET_PASSWORDS = {
+            founder: {
+                username: "نواف",
+                password: "NNGA987", // كلمة سر الفاوندر
+                role: "المالك"
+            },
+            vice: {
+                username: "نائب الملوك", 
+                password: "GREEN_MLOK", // كلمة سر النائب
+                role: "النائب"
+            }
+        };
+
+        // 👤 حالة المدير الحالي
+        let currentAdmin = null;
+        let serverOnline = true;
+        let serverSlots = 100;
+        let onlinePlayers = 28;
+        let editingContent = null;
+
+        // 🌐 إعدادات السيرفر
+        let serverConfig = {
+            ip: "play.nasscraft.com",
+            version: "1.20.4",
+            status: "نشط",
+            maxPlayers: 100,
+            whitelist: false
+        };
+
+        // 👥 سجل الزوار
+        let visitors = [];
+
+        // ⚠️ نظام التحذيرات (القواعد)
+        const warningSystem = [
+            { level: "I", title: "تحذير مستوى I", description: "مخالفات بسيطة مثل الرسائل غير اللائقة أو السبام الخفيف", penalty: "عقوبة: تحذير شفوي" },
+            { level: "II", title: "تحذير مستوى II", description: "تكرار المخالفات أو مخالفات متوسطة الخطورة", penalty: "عقوبة: ساعة حظر محادثة" },
+            { level: "III", title: "تحذير مستوى III", description: "مخالفات كبيرة مثل الغش البسيط أو التخريب المحدود", penalty: "عقوبة: سجن 24 ساعة" },
+            { level: "IV", title: "تحذير مستوى IV", description: "مخالفات خطيرة مثل النصب أو الاحتيال على اللاعبين", penalty: "عقوبة: حظر 7 أيام + استعادة الممتلكات" },
+            { level: "V", title: "تحذير مستوى V", description: "مخالفات جسيمة مثل استخدام الهاكس أو تخريب السيرفر", penalty: "عقوبة: حظر دائم فوري" }
+        ];
+
+        // 📋 سجلات التحذيرات (التاريخية) - FIXED
+        let warningsLog = [
+            { id: 1, player: "Hacker_Pro", level: "V", reason: "استخدام برامج غير قانونية (هاكس)", admin: "نواف", date: "2026-01-01", status: "نشط" },
+            { id: 2, player: "Scammer_99", level: "IV", reason: "نصب واحتيال على اللاعبين في الصفقات", admin: "نائب الملوك", date: "2026-01-03", status: "منتهي" },
+            { id: 3, player: "Toxic_Player", level: "III", reason: "سب وشتم متكرر للاعبين", admin: "نواف", date: "2026-01-05", status: "نشط" },
+            { id: 4, player: "Griefer_X", level: "IV", reason: "تخريب ممتلكات لاعبين آخرين بدون إذن", admin: "نائب الملوك", date: "2026-01-06", status: "نشط" },
+            { id: 5, player: "Spammer_123", level: "II", reason: "إرسال رسائل متكررة مزعجة (سبام)", admin: "نواف", date: "2026-01-07", status: "منتهي" },
+            { id: 6, player: "Cheater_ABC", level: "III", reason: "استغلال ثغرات في النظام", admin: "نائب الملوك", date: "2026-01-08", status: "نشط" },
+            { id: 7, player: "Builder_X", level: "I", reason: "بناء غير مناسب بالقرب من المدينة", admin: "نواف", date: "2026-01-09", status: "منتهي" },
+            { id: 8, player: "Noob_Player", level: "II", reason: "إزعاج متكرر في الشات العام", admin: "نائب الملوك", date: "2026-01-10", status: "نشط" }
+        ];
+
+        // 🚫 القائمة السوداء
+        let blacklist = [
+            { player: "Hacker_Pro", reason: "هاكس وتعديلات غير قانونية", duration: "دائم", date: "2026-01-01", admin: "نواف" },
+            { player: "Cheater_123", reason: "غش في البناء السريع", duration: "30 يوم", date: "2026-01-02", admin: "نائب الملوك" },
+            { player: "Scammer_99", reason: "نصب واحتيال على اللاعبين", duration: "90 يوم", date: "2026-01-03", admin: "نواف" },
+            { player: "Exploiter_X", reason: "استغلال ثغرات اقتصادية", duration: "60 يوم", date: "2026-01-04", admin: "نائب الملوك" }
+        ];
+
+        // 📰 الأخبار
+        let news = [
+            { title: "تحديث النظام بالكامل", content: "تم تحديث جميع أنظمة السيرفر وتحسين الأداء بنسبة 300% مع إضافة مميزات جديدة", date: "٦ يناير ٢٠٢٦" },
+            { title: "إضافة نظام المزادات الجديد", content: "تم إضافة سوق المزادات مع مميزات متقدمة للتجارة والبيع والشراء", date: "٥ يناير ٢٠٢٦" },
+            { title: "فتح باب التقديم للإدارة", content: "نفتح باب التقديم للإدارة للمتميزين من اللاعبين، شروط التقديم متوفرة في الدليل", date: "٤ يناير ٢٠٢٦" },
+            { title: "فعالية نهاية الأسبوع", content: "فعالية خاصة نهاية هذا الأسبوع مع جوائز قيمة تصل إلى 100,000 عملة!", date: "٣ يناير ٢٠٢٦" }
+        ];
+
+        // 📚 الدليل
+        const guides = [
+            { number: 1, title: "كيفية الانضمام للسيرفر", description: "دليل مفصل لكيفية الانضمام لسيرفر NASSCRAFT على جميع المنصات" },
+            { number: 2, title: "شرح نظام الرتب", description: "كل ما تحتاج معرفته عن نظام الرتب والمميزات الخاصة بكل رتبة" },
+            { number: 3, title: "دليل البداية للمبتدئين", description: "خطوات البداية الصحيحة وكيفية تطوير نفسك بسرعة في السيرفر" },
+            { number: 4, title: "كيفية الربح من السيرفر", description: "طرق مختلفة لربح العملات والمكافآت داخل السيرفر" },
+            { number: 5, title: "نظام التحذيرات والعقوبات", description: "شرح مفصل لنظام التحذيرات وكيفية تجنب العقوبات" },
+            { number: 6, title: "دليل البناء المتقدم", description: "نصائح وحيل للبناء المتقدم والإبداعي في السيرفر" }
+        ];
+
+        // 🛒 المتجر - 40+ عنصر
+        const storeItems = [
+            // عناصر بالدولار (1-20)
+            { id: 1, name: "باقة البداية 🎁", icon: "🎁", price: "9.99", currency: "دولار", description: "مبتدئ - 10,000 عملة + أدوات أساسية + سكن صغير" },
+            { id: 2, name: "باقة المتوسط ⚡", icon: "⚡", price: "24.99", currency: "دولار", description: "متوسط - 50,000 عملة + أدوات متوسطة + سكن متوسط" },
+            { id: 3, name: "باقة المتقدم 🔥", icon: "🔥", price: "49.99", currency: "دولار", description: "متقدم - 150,000 عملة + أدوات متقدمة + سكن كبير" },
+            { id: 4, name: "باقة المحترف 💎", icon: "💎", price: "99.99", currency: "دولار", description: "محترف - 500,000 عملة + أدوات نادرة + قصر خاص" },
+            { id: 5, name: "رتبة VIP 🥉", icon: "🥉", price: "29.99", currency: "دولار", description: "رتبة VIP شهرية مع مميزات خاصة" },
+            { id: 6, name: "رتبة VIP+ 🥈", icon: "🥈", price: "59.99", currency: "دولار", description: "رتبة VIP+ لمدة 3 أشهر" },
+            { id: 7, name: "رتبة MVP 🥇", icon: "🥇", price: "99.99", currency: "دولار", description: "رتبة MVP لمدة 6 أشهر" },
+            { id: 8, name: "رتبة MVP+ 💎", icon: "💎", price: "199.99", currency: "دولار", description: "رتبة MVP+ لمدة سنة كاملة" },
+            { id: 9, name: "سكن فاخر 🏠", icon: "🏠", price: "49.99", currency: "دولار", description: "سكن فاخر 30×30 مع ديكورات خاصة" },
+            { id: 10, name: "قصر ملكي 👑", icon: "👑", price: "149.99", currency: "دولار", description: "قصر ملكي 50×50 مع حديقة خاصة" },
+            { id: 11, name: "جزيرة خاصة 🏝️", icon: "🏝️", price: "299.99", currency: "دولار", description: "جزيرة خاصة 100×100 مع موارد حصرية" },
+            { id: 12, name: "أدوات ذهبية ⚒️", icon: "⚒️", price: "19.99", currency: "دولار", description: "مجموعة أدوات ذهبية مسبوكة بالكامل" },
+            { id: 13, name: "أدوات ماسية 💠", icon: "💠", price: "39.99", currency: "دولار", description: "مجموعة أدوات ماسية مسبوكة بالكامل" },
+            { id: 14, name: "أدوات نيتيرايت 🔥", icon: "🔥", price: "79.99", currency: "دولار", description: "مجموعة أدوات نيتيرايت مسبوكة بالكامل" },
+            { id: 15, name: "درع التنين 🐉", icon: "🐉", price: "89.99", currency: "دولار", description: "درع التنين الأسطوري الكامل" },
+            { id: 16, name: "سيف الأسطورة ⚔️", icon: "⚔️", price: "69.99", currency: "دولار", description: "سيف أسطوري مع تعويذات قوية" },
+            { id: 17, name: "قوس النينجا 🏹", icon: "🏹", price: "59.99", currency: "دولار", description: "قوس نينجا مع سهام لا تنتهي" },
+            { id: 18, name: "مجوهرات نادرة 💍", icon: "💍", price: "34.99", currency: "دولار", description: "مجموعة مجوهرات نادرة وحصرية" },
+            { id: 19, name: "كنز القراصنة 🏴‍☠️", icon: "🏴‍☠️", price: "129.99", currency: "دولار", description: "كنز القراصنة مع موارد نادرة" },
+            { id: 20, name: "صندوق الأسرار 🎲", icon: "🎲", price: "14.99", currency: "دولار", description: "صندوق أسرار يحتوي على مفاجآت" },
+
+            // عناصر بالدايموند (21-40)
+            { id: 21, name: "500 دايموند 💎", icon: "💎", price: "500", currency: "دايموند", description: "500 دايموند لاستخدامها في المتجر" },
+            { id: 22, name: "1,000 دايموند 💎💎", icon: "💎💎", price: "1,000", currency: "دايموند", description: "1,000 دايموند مع هدية إضافية" },
+            { id: 23, name: "2,500 دايموند 🔶", icon: "🔶", price: "2,500", currency: "دايموند", description: "2,500 دايموند + رتبة أسبوعية" },
+            { id: 24, name: "5,000 دايموند 🔷", icon: "🔷", price: "5,000", currency: "دايموند", description: "5,000 دايموند + رتبة شهرية" },
+            { id: 25, name: "10,000 دايموند 💠", icon: "💠", price: "10,000", currency: "دايموند", description: "10,000 دايموند + هدايا خاصة" },
+            { id: 26, name: "20,000 دايموند 💎✨", icon: "💎✨", price: "20,000", currency: "دايموند", description: "20,000 دايموند + مميزات حصرية" },
+            { id: 27, name: "عربة سريعة 🚗", icon: "🚗", price: "1,500", currency: "دايموند", description: "عربة سريعة للتنقل في السيرفر" },
+            { id: 28, name: "طائرة صغيرة ✈️", icon: "✈️", price: "3,000", currency: "دايموند", description: "طائرة صغيرة للطيران السريع" },
+            { id: 29, name: "سيارة دفع رباعي 🚙", icon: "🚙", price: "2,500", currency: "دايموند", description: "سيارة دفع رباعي للمناطق الوعرة" },
+            { id: 30, name: "قارب سريع 🚤", icon: "🚤", price: "1,800", currency: "دايموند", description: "قارب سريع للتنقل في المياه" },
+            { id: 31, name: "منطاد 🎈", icon: "🎈", price: "4,000", currency: "دايموند", description: "منطاد للطيران المرتفع" },
+            { id: 32, name: "مزرعة سحرية 🌾", icon: "🌾", price: "2,200", currency: "دايموند", description: "مزرعة سحرية تنمو بسرعة" },
+            { id: 33, name: "منجم ألماس ⛏️", icon: "⛏️", price: "3,500", currency: "دايموند", description: "منجم ألماس ينتج باستمرار" },
+            { id: 34, name: "مصنع ذهب 🏭", icon: "🏭", price: "4,500", currency: "دايموند", description: "مصنع ذهب آلي بالكامل" },
+            { id: 35, name: "مختبر سحري 🧪", icon: "🧪", price: "5,000", currency: "دايموند", description: "مختبر لصنع الأدوات السحرية" },
+            { id: 36, name: "مكتبة تعويذات 📚", icon: "📚", price: "2,800", currency: "دايموند", description: "مكتبة تحتوي على جميع التعويذات" },
+            { id: 37, name: "متحف تحف نادرة 🏛️", icon: "🏛️", price: "6,000", currency: "دايموند", description: "متحف لعرض التحف النادرة" },
+            { id: 38, name: "سيرك حيوانات 🎪", icon: "🎪", price: "3,200", currency: "دايموند", description: "سيرك يحتوي على حيوانات نادرة" },
+            { id: 39, name: "مدينة ملاهي 🎡", icon: "🎡", price: "7,500", currency: "دايموند", description: "مدينة ملاهي كاملة بالألعاب" },
+            { id: 40, name: "منتجع سياحي 🏖️", icon: "🏖️", price: "8,000", currency: "دايموند", description: "منتجع سياحي على الشاطئ" },
+            { id: 41, name: "قلعة قديمة 🏰", icon: "🏰", price: "10,000", currency: "دايموند", description: "قلعة قديمة مع أبراج دفاعية" },
+            { id: 42, name: "معبد أثري 🛕", icon: "🛕", price: "6,500", currency: "دايموند", description: "معبد أثري يحتوي على أسرار" }
+        ];
+
+        // 💎 نظام الرتب
+        const ranks = [
+            { 
+                id: 1, 
+                name: "VIP 🥉", 
+                icon: "🥉", 
+                price: "29.99 دولار", 
+                features: [
+                    "سكن خاص 20×20",
+                    "50,000 عملة",
+                    "أدوات مبدئية مسبوكة",
+                    "لون خاص في الشات",
+                    "دخول الأحداث العادية"
+                ] 
+            },
+            { 
+                id: 2, 
+                name: "VIP+ 🥈", 
+                icon: "🥈", 
+                price: "59.99 دولار", 
+                features: [
+                    "سكن كبير 30×30",
+                    "150,000 عملة",
+                    "أدوات متوسطة مسبوكة",
+                    "ألوان متعددة في الشات",
+                    "دخول الأحداث الخاصة",
+                    "صلاحية /hat"
+                ] 
+            },
+            { 
+                id: 3, 
+                name: "MVP 🥇", 
+                icon: "🥇", 
+                price: "99.99 دولار", 
+                features: [
+                    "قصر خاص 40×40",
+                    "500,000 عملة",
+                    "أدوات نادرة مسبوكة",
+                    "توقيع مميز",
+                    "دخول جميع الأحداث",
+                    "صلاحيات إضافية",
+                    "دعم فني متميز"
+                ] 
+            },
+            { 
+                id: 4, 
+                name: "MVP+ 💎", 
+                icon: "💎", 
+                price: "199.99 دولار", 
+                features: [
+                    "جزيرة خاصة 50×50",
+                    "1,000,000 عملة",
+                    "أدوات أسطورية مسبوكة",
+                    "تاج خاص في الشات",
+                    "دخول VIP للأحداث",
+                    "صلاحيات إدارية محدودة",
+                    "دعم فني 24/7",
+                    "رتبة شهرية مجانية"
+                ] 
+            }
+        ];
+
+        // 📜 القوانين الكاملة (50 قانون)
+        const allRules = [
+            { number: 1, title: "احترام اللاعبين", description: "ممنوع السب أو الشتم أو الإهانة بأي شكل كان.", penalty: "عقوبة: تحذير → سجن 24 ساعة → حظر دائم" },
+            { number: 2, title: "منع الغش والهاكس", description: "ممنوع استخدام أي برامج غير قانونية أو تعديلات تخرب متعة السيرفر.", penalty: "عقوبة: حظر دائم فوري" },
+            { number: 3, title: "عدم استغلال الباقات", description: "ممنوع استغلال أي ثغرات في أنظمة الدفع أو الباقات.", penalty: "عقوبة: حظر + إزالة الرتب والمشتريات" },
+            { number: 4, title: "حماية الممتلكات", description: "ممنوع تدمير مباني اللاعبين الآخرين بدون إذن.", penalty: "عقوبة: تعويض + سجن 3 أيام" },
+            { number: 5, title: "التجارة العادلة", description: "يجب أن تكون جميع الصفقات واضحة وعادلة للطرفين.", penalty: "عقوبة: استعادة الممتلكات + تحذير" },
+            { number: 6, title: "منع الاحتيال", description: "ممنوع النصب أو الاحتيال على اللاعبين في الصفقات.", penalty: "عقوبة: حظر 7 أيام + استعادة الممتلكات" },
+            { number: 7, title: "الحفاظ على الأدب", description: "التحدث بأدب وعدم استخدام ألفاظ بذيئة.", penalty: "عقوبة: تحذير → حظر محادثة" },
+            { number: 8, title: "عدم الإزعاج", description: "ممنوع إزعاج اللاعبين بالسبام أو التكرار الممل.", penalty: "عقوبة: كتم مؤقت → سجن" },
+            { number: 9, title: "احترام الإدارة", description: "الامتثال لتوجيهات الإدارة والقوانين.", penalty: "عقوبة: تحذير → عقوبة إضافية" },
+            { number: 10, title: "منع التمييز", description: "ممنوع التمييز العنصري أو الديني أو الجنسي.", penalty: "عقوبة: حظر دائم" },
+            { number: 11, title: "حماية الخصوصية", description: "ممنوع نشر معلومات شخصية للاعبين.", penalty: "عقوبة: حظر 14 يوم" },
+            { number: 12, title: "التعاون مع الفريق", description: "المساعدة في الحفاظ على بيئة اللعب النظيفة.", penalty: "مكافأة: نقاط مميزة" },
+            { number: 13, title: "الإبلاغ عن المشاكل", description: "الإبلاغ عن أي مشاكل أو ثغرات فوراً.", penalty: "مكافأة: مكافآت خاصة" },
+            { number: 14, title: "عدم التنمر", description: "ممنوع التنمر أو التهديد بأي شكل.", penalty: "عقوبة: حظر 30 يوم" },
+            { number: 15, title: "اللعب النظيف", description: "الالتزام بروح اللعبة وعدم تخريب متعة الآخرين.", penalty: "عقوبة: حسب درجة المخالفة" },
+            { number: 16, title: "منع الإعلانات", description: "ممنوع الإعلان عن سيرفرات أخرى.", penalty: "عقوبة: حظر دائم" },
+            { number: 17, title: "احترام القوانين", description: "الالتزام بجميع القوانين المذكورة.", penalty: "عقوبة: تراكمية حسب المخالفات" },
+            { number: 18, title: "المشاركة الإيجابية", description: "تشجيع المشاركة الإيجابية في الفعاليات.", penalty: "مكافأة: نقاط وجوائز" },
+            { number: 19, title: "الصدق في اللعب", description: "عدم الادعاء بأشياء غير صحيحة.", penalty: "عقوبة: تحذير → عقوبة" },
+            { number: 20, title: "حماية البيئة", description: "عدم تخريب البيئة العامة للسيرفر.", penalty: "عقوبة: سجن + تعويض" },
+            { number: 21, title: "السلوك الحضاري", description: "التحلي بالأخلاق الحسنة في التعامل.", penalty: "عقوبة: تحذير → عقوبة" },
+            { number: 22, title: "منع التكتل السلبي", description: "ممنوع تشكيل عصابات لتخريب السيرفر.", penalty: "عقوبة: حظر جميع الأعضاء" },
+            { number: 23, title: "الالتزام بالأنظمة", description: "اتباع أنظمة السيرفر المختلفة.", penalty: "عقوبة: حسب النظام المخالف" },
+            { number: 24, title: "التعامل بلطف", description: "التعامل بلطف مع اللاعبين الجدد.", penalty: "مكافأة: نقاط سمعة" },
+            { number: 25, title: "عدم التجاوز", description: "عدم تجاوز الصلاحيات الممنوحة.", penalty: "عقوبة: سحب الصلاحيات" },
+            { number: 26, title: "الحفاظ على النظام", description: "المساعدة في الحفاظ على النظام العام.", penalty: "مكافأة: امتيازات خاصة" },
+            { number: 27, title: "منع الاحتكار", description: "عدم احتكار الموارد بشكل غير عادل.", penalty: "عقوبة: مصادرة الموارد" },
+            { number: 28, title: "الشفافية", description: "الوضوح في التعاملات والصفقات.", penalty: "عقوبة: تحذير → عقوبة" },
+            { number: 29, title: "التطور الإيجابي", description: "العمل على تطوير السيرفر بشكل إيجابي.", penalty: "مكافأة: رتب شرفية" },
+            { number: 30, title: "منع الاستفزاز", description: "عدم استفزاز اللاعبين عمداً.", penalty: "عقوبة: تحذير → عقوبة" },
+            { number: 31, title: "الالتزام بالوقت", description: "الالتزام بالمواعيد في الفعاليات.", penalty: "عقوبة: حرمان من الفعالية" },
+            { number: 32, title: "التسامح", description: "التسامح مع أخطاء الآخرين.", penalty: "مكافأة: نقاط أخلاق" },
+            { number: 33, title: "منع الاحتيال التقني", description: "عدم استغلال الثغرات التقنية.", penalty: "عقوبة: حظر دائم" },
+            { number: 34, title: "المسؤولية", description: "تحمل مسؤولية الأفعال داخل السيرفر.", penalty: "عقوبة: حسب الفعل" },
+            { number: 35, title: "التعاون", description: "التعاون مع اللاعبين في المشاريع.", penalty: "مكافأة: نقاط تعاون" },
+            { number: 36, title: "منع التخريب", description: "ممنوع تخريب ممتلكات السيرفر العامة.", penalty: "عقوبة: حظر 30 يوم + تعويض" },
+            { number: 37, title: "الإبداع", description: "تشجيع الإبداع في البناء والتطوير.", penalty: "مكافأة: جوائز إبداعية" },
+            { number: 38, title: "الصبر", description: "الصبر في التعامل مع الإدارة واللاعبين.", penalty: "مكافأة: نقاط صبر" },
+            { number: 39, title: "منع الانتحال", description: "ممنوع انتحال شخصية الإدارة.", penalty: "عقوبة: حظر دائم" },
+            { number: 40, title: "النزاهة", description: "النزاهة في جميع التعاملات.", penalty: "مكافأة: ثقة الإدارة" },
+            { number: 41, title: "التعلم", description: "الاستفادة من أخطاء الماضي.", penalty: "مكافأة: فرص ثانية" },
+            { number: 42, title: "منع التهديد", description: "ممنوع تهديد اللاعبين بأي شكل.", penalty: "عقوبة: حظر دائم" },
+            { number: 43, title: "التقدير", description: "تقدير جهود الإدارة واللاعبين.", penalty: "مكافأة: تقدير خاص" },
+            { number: 44, title: "الابتكار", description: "تشجيع الابتكار في المشاريع.", penalty: "مكافأة: دعم المشاريع" },
+            { number: 45, title: "منع الإحراج", description: "عدم إحراج اللاعبين علناً.", penalty: "عقوبة: اعتذار + عقوبة" },
+            { number: 46, title: "التواضع", description: "التواضع في النجاحات.", penalty: "مكافأة: احترام المجتمع" },
+            { number: 47, title: "منع التلاعب", description: "ممنوع التلاعب بأنظمة السيرفر.", penalty: "عقوبة: حظر + مصادرة" },
+            { number: 48, title: "المساهمة", description: "المساهمة في تطوير المجتمع.", penalty: "مكافأة: صلاحيات خاصة" },
+            { number: 49, title: "الولاء", description: "الولاء للسيرفر ومجتمعه.", penalty: "مكافأة: امتيازات دائمة" },
+            { number: 50, title: "الحفاظ على المتعة", description: "الحفاظ على متعة اللعب للجميع.", penalty: "مكافأة: استمرارية اللعب" }
+        ];
+
+        // 📊 سجل النشاطات
+        let activityLog = [];
+
+        // ======================
+        // LOADING SYSTEM
+        // ======================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            updateLoading();
+            loadAllData();
+            simulatePlayerCount();
+            trackVisitor();
+            
+            // Load saved data
+            loadSavedData();
+        });
+
+        function updateLoading() {
+            let loadingProgress = 0;
+            const progressBar = document.getElementById('loadingProgress');
+            const statusElement = document.getElementById('loadingStatus');
+            
+            const statusMessages = [
+                "جاري تحميل عالم NASSCRAFT...",
+                "تهيئة النظام الملكي...",
+                "تحميل القوانين الكاملة...",
+                "إعداد أنظمة السيرفر...",
+                "تحميل نظام التحذيرات...",
+                "جمع سجلات التحذيرات...",
+                "تحميل المتجر الشامل...",
+                "تهيئة نظام الرتب...",
+                "إعداد واجهة المستخدم...",
+                "جاهز للدخول إلى NASSCRAFT!"
+            ];
+
+            let currentStatus = 0;
+            const interval = 350;
+            const loadingDuration = 3500;
+            
+            const loadingInterval = setInterval(() => {
+                loadingProgress += (100 / (loadingDuration / interval));
+                
+                if (loadingProgress >= 100) {
+                    loadingProgress = 100;
+                    clearInterval(loadingInterval);
+                    
+                    setTimeout(() => {
+                        document.getElementById('loadingScreen').classList.add('hidden');
+                        document.getElementById('mainContent').style.display = 'block';
+                        initializeMainContent();
+                    }, 500);
+                }
+                
+                progressBar.style.width = loadingProgress + '%';
+                
+                if (loadingProgress % 10 < 1) {
+                    statusElement.textContent = statusMessages[currentStatus % statusMessages.length];
+                    currentStatus++;
+                }
+            }, interval);
+        }
+
+        function loadAllData() {
+            loadRules();
+            loadStoreItems();
+            loadRanks();
+            loadNews();
+            loadWarningSystem();
+            loadWarningsLog();
+            loadBlacklist();
+            loadGuides();
+            updateWarningsStatistics();
+        }
+
+        function loadRules() {
+            const rulesGrid = document.getElementById('rulesGrid');
+            if (rulesGrid) {
+                rulesGrid.innerHTML = '';
+                
+                allRules.forEach(rule => {
+                    const ruleCard = document.createElement('div');
+                    ruleCard.className = 'rule-card';
+                    ruleCard.innerHTML = `
+                        <div class="rule-number">${rule.number}</div>
+                        <h3 class="rule-title">${rule.title}</h3>
+                        <p class="rule-desc">${rule.description}</p>
+                        <p class="rule-penalty">${rule.penalty}</p>
+                    `;
+                    rulesGrid.appendChild(ruleCard);
+                });
+            }
+        }
+
+        function loadStoreItems() {
+            const storeContainer = document.getElementById('storeItems');
+            if (storeContainer) {
+                storeContainer.innerHTML = '';
+                
+                storeItems.forEach(item => {
+                    const storeItem = document.createElement('div');
+                    storeItem.className = 'store-item';
+                    
+                    const priceDisplay = item.currency === 'دايموند' 
+                        ? `<span class="diamond">${item.price} 💎</span>`
+                        : `<span class="currency">$</span>${item.price}`;
+                    
+                    storeItem.innerHTML = `
+                        <div class="item-icon">${item.icon}</div>
+                        <h3 class="item-name">${item.name}</h3>
+                        <div class="item-price">${priceDisplay}</div>
+                        <p class="item-desc">${item.description}</p>
+                        <button class="buy-btn" onclick="buyItem(${item.id})">شراء الآن</button>
+                    `;
+                    storeContainer.appendChild(storeItem);
+                });
+            }
+        }
+
+        function loadRanks() {
+            const ranksContainer = document.getElementById('ranksGrid');
+            if (ranksContainer) {
+                ranksContainer.innerHTML = '';
+                
+                ranks.forEach(rank => {
+                    const rankCard = document.createElement('div');
+                    rankCard.className = 'rank-card';
+                    rankCard.innerHTML = `
+                        <div class="rank-badge">رتبة</div>
+                        <div class="rank-icon">${rank.icon}</div>
+                        <h3 class="rank-title">${rank.name}</h3>
+                        <div class="rank-price">${rank.price}</div>
+                        <ul class="rank-features">
+                            ${rank.features.map(feature => `<li>${feature}</li>`).join('')}
+                        </ul>
+                        <button class="buy-btn" onclick="buyRank(${rank.id})">شراء الرتبة</button>
+                    `;
+                    ranksContainer.appendChild(rankCard);
+                });
+            }
+        }
+
+        function loadNews() {
+            const newsContainer = document.getElementById('newsContainer');
+            if (newsContainer) {
+                newsContainer.innerHTML = news.map((item, index) => `
+                    <div class="rule-card">
+                        <div class="rule-number">${index + 1}</div>
+                        <h3 class="rule-title">${item.title}</h3>
+                        <p class="rule-desc">${item.content}</p>
+                        <p class="rule-penalty">تاريخ النشر: ${item.date}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadWarningSystem() {
+            const warningsSystemGrid = document.getElementById('warningsSystemGrid');
+            if (warningsSystemGrid) {
+                warningsSystemGrid.innerHTML = '';
+                
+                warningSystem.forEach(warning => {
+                    const warningCard = document.createElement('div');
+                    warningCard.className = 'rule-card';
+                    warningCard.innerHTML = `
+                        <div class="rule-number warning-${warning.level}">${warning.level}</div>
+                        <h3 class="rule-title">${warning.title}</h3>
+                        <p class="rule-desc">${warning.description}</p>
+                        <p class="rule-penalty">${warning.penalty}</p>
+                    `;
+                    warningsSystemGrid.appendChild(warningCard);
+                });
+            }
+        }
+
+        function loadWarningsLog() {
+            const warningsLogBody = document.getElementById('warningsLogBody');
+            if (warningsLogBody) {
+                warningsLogBody.innerHTML = '';
+                
+                warningsLog.forEach((warning, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${warning.id}</td>
+                        <td><strong>${warning.player}</strong></td>
+                        <td><span class="warning-level warning-${warning.level}">${warning.level}</span></td>
+                        <td>${warning.reason}</td>
+                        <td>${warning.admin}</td>
+                        <td>${warning.date}</td>
+                        <td><span style="color: ${warning.status === 'نشط' ? '#55FF55' : '#FF5555'}">${warning.status}</span></td>
+                    `;
+                    warningsLogBody.appendChild(row);
+                });
+            }
+        }
+
+        function loadBlacklist() {
+            const blacklistContainer = document.querySelector('#blacklist .rules-container .visitors-panel > div');
+            if (blacklistContainer) {
+                blacklistContainer.innerHTML = blacklist.map(banned => `
+                    <div class="rule-card">
+                        <div class="rule-number" style="background: var(--mc-red);">🚫</div>
+                        <h3 class="rule-title">${banned.player}</h3>
+                        <p class="rule-desc">${banned.reason}</p>
+                        <p class="rule-penalty">المدة: ${banned.duration} - التاريخ: ${banned.date}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadGuides() {
+            const guidesGrid = document.getElementById('guidesGrid');
+            if (guidesGrid) {
+                guidesGrid.innerHTML = '';
+                
+                guides.forEach(guide => {
+                    const guideCard = document.createElement('div');
+                    guideCard.className = 'rule-card';
+                    guideCard.innerHTML = `
+                        <div class="rule-number">${guide.number}</div>
+                        <h3 class="rule-title">${guide.title}</h3>
+                        <p class="rule-desc">${guide.description}</p>
+                        <button class="buy-btn" onclick="viewGuide(${guide.number})" style="background: var(--mc-blue);">عرض الدليل</button>
+                    `;
+                    guidesGrid.appendChild(guideCard);
+                });
+            }
+        }
+
+        function updateWarningsStatistics() {
+            const totalWarnings = warningsLog.length;
+            const activeWarnings = warningsLog.filter(w => w.status === 'نشط').length;
+            const warningLevelIII = warningsLog.filter(w => ['III', 'IV', 'V'].includes(w.level)).length;
+            const warningLevelV = warningsLog.filter(w => w.level === 'V').length;
+            
+            if (document.getElementById('totalWarnings')) {
+                document.getElementById('totalWarnings').textContent = totalWarnings;
+            }
+            if (document.getElementById('activeWarnings')) {
+                document.getElementById('activeWarnings').textContent = activeWarnings;
+            }
+            if (document.getElementById('warningLevelIII')) {
+                document.getElementById('warningLevelIII').textContent = warningLevelIII;
+            }
+            if (document.getElementById('warningLevelV')) {
+                document.getElementById('warningLevelV').textContent = warningLevelV;
+            }
+            if (document.getElementById('dailyWarnings')) {
+                document.getElementById('dailyWarnings').textContent = warningsLog.filter(w => {
+                    const today = new Date().toISOString().split('T')[0];
+                    return w.date === today;
+                }).length;
+            }
+        }
+
+        function buyItem(itemId) {
+            const item = storeItems.find(i => i.id === itemId);
+            const currency = item.currency === 'دايموند' ? '💎' : '$';
+            alert(`🎉 تم بدء عملية شراء: ${item.name}\n💰 السعر: ${currency}${item.price}\n📦 سيتم إضافة المشتريات إلى حسابك خلال 24 ساعة.`);
+            addActivity(`شراء: ${item.name} - ${currency}${item.price}`);
+        }
+
+        function buyRank(rankId) {
+            const rank = ranks.find(r => r.id === rankId);
+            alert(`👑 تم بدء عملية شراء الرتبة: ${rank.name}\n💰 السعر: ${rank.price}\n⚡ سيتم تفعيل الرتبة في حسابك خلال ساعة.`);
+            addActivity(`شراء رتبة: ${rank.name}`);
+        }
+
+        function voteNow() {
+            alert(`🗳️ للتصويت لسيرفر NASSCRAFT:\n1. قم بزيارة موقع التصويت\n2. ابحث عن NASSCRAFT\n3. اضغط على تصويت\n4. احصل على مكافآتك في اللعبة!`);
+            addActivity(`بدأ عملية التصويت للسيرفر`);
+        }
+
+        function viewGuide(guideNumber) {
+            const guide = guides.find(g => g.number === guideNumber);
+            alert(`📚 ${guide.title}\n\n${guide.description}\n\nسيتم إرسال الدليل الكامل إلى بريدك الإلكتروني.`);
+            addActivity(`عرض دليل: ${guide.title}`);
+        }
+
+        function simulatePlayerCount() {
+            const playerElement = document.getElementById('playerCount');
+            const footerPlayers = document.getElementById('footerPlayers');
+            
+            setInterval(() => {
+                if (!serverOnline) {
+                    playerElement.textContent = "0";
+                    if (footerPlayers) footerPlayers.textContent = "0";
+                    playerElement.style.color = '#FF5555';
+                    return;
+                }
+                
+                const basePlayers = onlinePlayers;
+                const randomChange = Math.floor(Math.random() * 15) - 5;
+                const newCount = Math.max(0, Math.min(serverSlots, basePlayers + randomChange));
+                
+                onlinePlayers = newCount;
+                playerElement.textContent = newCount;
+                if (footerPlayers) footerPlayers.textContent = newCount;
+                
+                if (newCount > serverSlots * 0.7) {
+                    playerElement.style.color = '#FFD700';
+                } else if (newCount > serverSlots * 0.3) {
+                    playerElement.style.color = '#55FF55';
+                } else {
+                    playerElement.style.color = '#FF5555';
+                }
+            }, 8000);
+        }
+
+        function trackVisitor() {
+            const visitorName = `زائر_${Math.floor(Math.random() * 1000) + 1}`;
+            const visitTime = new Date().toLocaleTimeString('ar-SA');
+            
+            visitors.push({
+                name: visitorName,
+                time: visitTime,
+                ip: `192.168.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`
+            });
+            
+            updateVisitorsDisplay();
+            addActivity(`زيارة جديدة: ${visitorName}`);
+            saveData('visitors', visitors);
+        }
+
+        function updateVisitorsDisplay() {
+            const currentVisitors = document.getElementById('currentVisitors');
+            const visitorsContainer = document.getElementById('visitorsContainer');
+            
+            const lastVisitors = visitors.slice(-5).reverse();
+            
+            if (currentVisitors) {
+                currentVisitors.innerHTML = lastVisitors.map(visitor => `
+                    <div class="visitor-item">
+                        <span>${visitor.name}</span>
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">${visitor.time}</span>
+                    </div>
+                `).join('');
+            }
+            
+            if (visitorsContainer) {
+                visitorsContainer.innerHTML = visitors.slice().reverse().map(visitor => `
+                    <div class="visitor-item">
+                        <span>${visitor.name}</span>
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">${visitor.time}</span>
+                        <small style="color: var(--text-muted);">${visitor.ip}</small>
+                    </div>
+                `).join('');
+            }
+            
+            document.getElementById('dailyVisits').textContent = visitors.length;
+        }
+
+        function updateActivityLog() {
+            const activityContainer = document.getElementById('activityLog');
+            if (activityContainer) {
+                activityContainer.innerHTML = activityLog.slice().reverse().map(activity => `
+                    <div class="visitor-item">
+                        <span>${activity.action}</span>
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">${activity.time}</span>
+                        <small style="color: var(--text-muted);">${activity.admin || 'النظام'}</small>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function addActivity(action) {
+            const time = new Date().toLocaleTimeString('ar-SA');
+            activityLog.push({
+                action: action,
+                time: time,
+                admin: currentAdmin ? currentAdmin.name : null
+            });
+            
+            if (activityLog.length > 20) {
+                activityLog.shift();
+            }
+            
+            updateActivityLog();
+            saveData('activityLog', activityLog);
+        }
+
+        // ======================
+        // ADMIN SYSTEM - FIXED
+        // ======================
+        
+        function showSecretLogin() {
+            document.getElementById('secretModal').classList.add('active');
+        }
+
+        function hideSecretModal() {
+            document.getElementById('secretModal').classList.remove('active');
+        }
+
+        function secretLogin() {
+            const username = document.getElementById('secretUsername').value.trim();
+            const password = document.getElementById('secretPassword').value.trim();
+            const error = document.getElementById('secretError');
+            
+            // فحص الفاوندر (نواف)
+            if (username === SECRET_PASSWORDS.founder.username && password === SECRET_PASSWORDS.founder.password) {
+                currentAdmin = { 
+                    type: 'founder', 
+                    name: username,
+                    powers: 'full'
+                };
+                showAdminControls();
+                hideSecretModal();
+                addActivity(`تسجيل دخول الفاوندر: ${username}`);
+                return;
+            }
+            
+            // فحص النائب (نائب الملوك)
+            if (username === SECRET_PASSWORDS.vice.username && password === SECRET_PASSWORDS.vice.password) {
+                currentAdmin = { 
+                    type: 'vice', 
+                    name: username,
+                    powers: 'limited'
+                };
+                showAdminControls();
+                hideSecretModal();
+                addActivity(`تسجيل دخول النائب: ${username}`);
+                return;
+            }
+            
+            error.style.display = 'block';
+        }
+
+        function showAdminControls() {
+            const adminControls = document.getElementById('adminControls');
+            adminControls.style.display = 'flex';
+            
+            if (currentAdmin.type === 'founder') {
+                alert(`👑 مرحباً بك يا فاوندر نواف!\n⚡ لديك صلاحيات التحكم الكامل في الموقع.`);
+            } else {
+                alert(`🛡️ مرحباً بك يا نائب الملوك!\n⚡ لديك صلاحيات محدودة في الموقع.`);
+                
+                // إخفاء بعض الأزرار للنائب
+                document.querySelectorAll('.admin-btn').forEach(btn => {
+                    if (btn.textContent.includes('التحكم الكامل') || 
+                        btn.textContent.includes('إدارة اللاعبين') ||
+                        btn.textContent.includes('سجلات التحذيرات')) {
+                        btn.style.display = 'none';
+                    }
+                });
+            }
+        }
+
+        function openFullControlPanel() {
+            if (currentAdmin.type !== 'founder') {
+                alert("❌ هذه الصلاحية للفاوندر فقط!");
+                return;
+            }
+            
+            showPanel('fullControlPanel');
+            addActivity(`فتح لوحة التحكم الكاملة`);
+        }
+
+        function hidePanel(panelId) {
+            document.getElementById(panelId).classList.remove('active');
+        }
+
+        function toggleServerStatus() {
+            if (currentAdmin.type !== 'founder') {
+                alert("❌ هذه الصلاحية للفاوندر فقط!");
+                return;
+            }
+            
+            serverOnline = !serverOnline;
+            
+            const statusElement = document.getElementById('serverStatusDisplay');
+            const footerStatus = document.getElementById('footerStatus');
+            
+            if (serverOnline) {
+                statusElement.innerHTML = '<i class="fas fa-circle" style="font-size: 0.8rem;"></i> نشط';
+                statusElement.style.color = 'var(--mc-green)';
+                if (footerStatus) footerStatus.textContent = 'نشط';
+                alert("✅ تم تشغيل السيرفر بنجاح!");
+                addActivity("تشغيل السيرفر");
+            } else {
+                statusElement.innerHTML = '<i class="fas fa-circle" style="font-size: 0.8rem;"></i> متوقف';
+                statusElement.style.color = 'var(--mc-red)';
+                if (footerStatus) footerStatus.textContent = 'متوقف';
+                alert("🛑 تم إيقاف السيرفر!");
+                addActivity("إيقاف السيرفر");
+            }
+        }
+
+        function managePlayers() {
+            if (currentAdmin.type !== 'founder') {
+                alert("❌ هذه الصلاحية للفاوندر فقط!");
+                return;
+            }
+            
+            const action = prompt("اختر الإجراء:\n1. زيادة عدد اللاعبين\n2. تقليل عدد اللاعبين\n3. إضافة لاعب جديد\n4. إزالة لاعب");
+            
+            switch(action) {
+                case "1":
+                    const increase = parseInt(prompt("كم تريد زيادة عدد اللاعبين؟"));
+                    if (!isNaN(increase) && increase > 0) {
+                        serverSlots += increase;
+                        document.getElementById('serverSlots').value = serverSlots;
+                        alert(`✅ تم زيادة السلاكات إلى ${serverSlots}`);
+                        addActivity(`زيادة السلاكات إلى ${serverSlots}`);
+                    }
+                    break;
+                case "2":
+                    const decrease = parseInt(prompt("كم تريد تقليل عدد اللاعبين؟"));
+                    if (!isNaN(decrease) && decrease > 0 && serverSlots - decrease >= 10) {
+                        serverSlots -= decrease;
+                        document.getElementById('serverSlots').value = serverSlots;
+                        alert(`✅ تم تقليل السلاكات إلى ${serverSlots}`);
+                        addActivity(`تقليل السلاكات إلى ${serverSlots}`);
+                    }
+                    break;
+                case "3":
+                    const newPlayer = prompt("أدخل اسم اللاعب الجديد:");
+                    if (newPlayer) {
+                        onlinePlayers = Math.min(serverSlots, onlinePlayers + 1);
+                        alert(`✅ تم إضافة اللاعب ${newPlayer}`);
+                        addActivity(`إضافة لاعب: ${newPlayer}`);
+                    }
+                    break;
+                case "4":
+                    const removePlayer = prompt("أدخل اسم اللاعب لإزالته:");
+                    if (removePlayer) {
+                        onlinePlayers = Math.max(0, onlinePlayers - 1);
+                        alert(`✅ تم إزالة اللاعب ${removePlayer}`);
+                        addActivity(`إزالة لاعب: ${removePlayer}`);
+                    }
+                    break;
+            }
+        }
+
+        function addWarning() {
+            if (currentAdmin.type !== 'founder') {
+                alert("❌ هذه الصلاحية للفاوندر فقط!");
+                return;
+            }
+            
+            const playerName = document.getElementById('warningPlayer').value;
+            const warningLevel = document.getElementById('warningLevel').value;
+            
+            if (!playerName || !warningLevel) {
+                alert("❌ يرجى إدخال اسم اللاعب واختيار مستوى التحذير!");
+                return;
+            }
+            
+            const reason = prompt("أدخل سبب التحذير:");
+            if (!reason) return;
+            
+            const newWarning = {
+                id: warningsLog.length + 1,
+                player: playerName,
+                level: warningLevel,
+                reason: reason,
+                admin: currentAdmin.name,
+                date: new Date().toISOString().split('T')[0],
+                status: 'نشط'
+            };
+            
+            warningsLog.push(newWarning);
+            loadWarningsLog();
+            updateWarningsStatistics();
+            
+            alert(`✅ تم إضافة تحذير مستوى ${warningLevel} للاعب ${playerName}`);
+            addActivity(`إضافة تحذير ${warningLevel} للاعب: ${playerName}`);
+            saveData('warningsLog', warningsLog);
+            
+            // Clear inputs
+            document.getElementById('warningPlayer').value = '';
+            document.getElementById('warningLevel').value = '';
+        }
+
+        function refreshWarningsLog() {
+            loadWarningsLog();
+            updateWarningsStatistics();
+            alert("✅ تم تحديث سجلات التحذيرات!");
+            addActivity("تحديث سجلات التحذيرات");
+        }
+
+        function exportWarningsLog() {
+            const dataStr = JSON.stringify(warningsLog, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `warnings_log_${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            alert("✅ تم تصدير سجلات التحذيرات!");
+            addActivity("تصدير سجلات التحذيرات");
+        }
+
+        function clearOldWarnings() {
+            if (currentAdmin.type !== 'founder') {
+                alert("❌ هذه الصلاحية للفاوندر فقط!");
+                return;
+            }
+            
+            if (confirm("⚠️ هل تريد حذف التحذيرات القديمة (المنتهية)؟")) {
+                const oldCount = warningsLog.length;
+                warningsLog = warningsLog.filter(w => w.status !== 'منتهي');
+                const newCount = warningsLog.length;
+                
+                loadWarningsLog();
+                updateWarningsStatistics();
+                
+                alert(`✅ تم حذف ${oldCount - newCount} تحذير منتهي`);
+                addActivity(`حذف التحذيرات المنتهية`);
+                saveData('warningsLog', warningsLog);
+            }
+        }
+
+        function updateServerSettings() {
+            if (currentAdmin.type !== 'founder') {
+                alert("❌ هذه الصلاحية للفاوندر فقط!");
+                return;
+            }
+            
+            const ip = document.getElementById('serverIP').value;
+            const version = document.getElementById('serverVersion').value;
+            const slots = parseInt(document.getElementById('serverSlots').value);
+            
+            if (ip && version && !isNaN(slots) && slots >= 10) {
+                serverConfig.ip = ip;
+                serverConfig.version = version;
+                serverSlots = slots;
+                serverConfig.maxPlayers = slots;
+                
+                // Update display
+                document.getElementById('serverIPDisplay').textContent = ip;
+                document.getElementById('serverVersionDisplay').textContent = version;
+                document.getElementById('footerIP').textContent = ip;
+                
+                alert('✅ تم تحديث إعدادات السيرفر بنجاح!');
+                addActivity(`تحديث إعدادات السيرفر: ${ip} - ${version}`);
+                saveData('serverConfig', serverConfig);
+            } else {
+                alert('❌ يرجى إدخال بيانات صحيحة!');
+            }
+        }
+
+        function refreshStats() {
+            document.getElementById('activePlayers').textContent = onlinePlayers;
+            document.getElementById('dailyVisits').textContent = visitors.length;
+            updateWarningsStatistics();
+            
+            const dailyIncome = (onlinePlayers * 0.5) + (visitors.length * 0.1);
+            document.getElementById('dailyIncome').textContent = `$${dailyIncome.toFixed(2)}`;
+            
+            alert("✅ تم تحديث الإحصائيات!");
+            addActivity("تحديث الإحصائيات");
+        }
+
+        function editContent() {
+            if (currentAdmin.type !== 'founder') {
+                alert("❌ هذه الصلاحية للفاوندر فقط!");
+                return;
+            }
+            
+            const section = document.getElementById('contentSection').value;
+            if (!section) {
+                alert("❌ يرجى اختيار القسم أولاً!");
+                return;
+            }
+            
+            // تحديد المحتوى الحالي للقسم المحدد
+            let currentContent = '';
+            
+            switch(section) {
+                case 'rules':
+                    currentContent = allRules.map(rule => `${rule.number}. ${rule.title}: ${rule.description} (${rule.penalty})`).join('\n\n');
+                    break;
+                case 'news':
+                    currentContent = news.map(item => `📰 ${item.title}\n${item.content}\n📅 ${item.date}`).join('\n\n---\n\n');
+                    break;
+                case 'store':
+                    currentContent = storeItems.map(item => `${item.name}: ${item.price} ${item.currency}\n${item.description}`).join('\n\n');
+                    break;
+                case 'ranks':
+                    currentContent = ranks.map(rank => `${rank.name}: ${rank.price}\n${rank.features.join('\n')}`).join('\n\n---\n\n');
+                    break;
+                case 'guides':
+                    currentContent = guides.map(guide => `${guide.number}. ${guide.title}\n${guide.description}`).join('\n\n');
+                    break;
+                default:
+                    currentContent = "قم بتحرير المحتوى هنا...";
+            }
+            
+            editingContent = section;
+            document.getElementById('contentEditor').value = currentContent;
+            showPanel('contentEditorPanel');
+            addActivity(`فتح محرر المحتوى للقسم: ${section}`);
+        }
+
+        function saveEditedContent() {
+            if (!editingContent || currentAdmin.type !== 'founder') {
+                alert("❌ خطأ في حفظ المحتوى!");
+                return;
+            }
+            
+            const newContent = document.getElementById('contentEditor').value;
+            
+            // حفظ المحتوى المحدث
+            switch(editingContent) {
+                case 'rules':
+                    // في حالة حقيقية، هنا سيتم معالجة وتخزين المحتوى الجديد
+                    alert("✅ تم حفظ التعديلات على القوانين!");
+                    break;
+                case 'news':
+                    alert("✅ تم حفظ التعديلات على الأخبار!");
+                    break;
+                case 'store':
+                    alert("✅ تم حفظ التعديلات على المتجر!");
+                    break;
+                case 'ranks':
+                    alert("✅ تم حفظ التعديلات على الرتب!");
+                    break;
+                case 'guides':
+                    alert("✅ تم حفظ التعديلات على الدليل!");
+                    break;
+            }
+            
+            addActivity(`حفظ محتوى القسم: ${editingContent}`);
+            hidePanel('contentEditorPanel');
+            editingContent = null;
+        }
+
+        function cancelEdit() {
+            editingContent = null;
+            hidePanel('contentEditorPanel');
+        }
+
+        function addContent() {
+            if (currentAdmin.type !== 'founder') {
+                alert("❌ هذه الصلاحية للفاوندر فقط!");
+                return;
+            }
+            
+            const section = document.getElementById('contentSection').value;
+            if (!section) {
+                alert("❌ يرجى اختيار القسم أولاً!");
+                return;
+            }
+            
+            const newContent = prompt(`أدخل المحتوى الجديد للقسم ${section}:`);
+            if (newContent) {
+                alert(`✅ تم إضافة محتوى جديد للقسم ${section}`);
+                addActivity(`إضافة محتوى جديد للقسم: ${section}`);
+            }
+        }
+
+        function openSection(sectionId) {
+            if (!currentAdmin) return;
+            
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const sections = document.querySelectorAll('.content-section');
+            
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            sections.forEach(section => section.classList.remove('active'));
+            
+            document.querySelector(`[data-target="${sectionId}"]`).classList.add('active');
+            document.getElementById(sectionId).classList.add('active');
+            
+            addActivity(`فتح قسم: ${sectionId}`);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function logoutAdmin() {
+            addActivity(`تسجيل خروج: ${currentAdmin.name}`);
+            currentAdmin = null;
+            document.getElementById('adminControls').style.display = 'none';
+            alert("✅ تم تسجيل الخروج بنجاح!");
+        }
+
+        // ======================
+        // DATA MANAGEMENT
+        // ======================
+        
+        function saveData(key, data) {
+            try {
+                localStorage.setItem(`nascraft_${key}`, JSON.stringify(data));
+            } catch (e) {
+                console.error('Error saving data:', e);
+            }
+        }
+
+        function loadSavedData() {
+            try {
+                const savedVisitors = localStorage.getItem('nascraft_visitors');
+                const savedNews = localStorage.getItem('nascraft_news');
+                const savedRules = localStorage.getItem('nascraft_rules');
+                const savedWarningsLog = localStorage.getItem('nascraft_warningsLog');
+                const savedBlacklist = localStorage.getItem('nascraft_blacklist');
+                const savedActivity = localStorage.getItem('nascraft_activityLog');
+                const savedConfig = localStorage.getItem('nascraft_serverConfig');
+                
+                if (savedVisitors) visitors = JSON.parse(savedVisitors);
+                if (savedNews) news = JSON.parse(savedNews);
+                if (savedRules) allRules = JSON.parse(savedRules);
+                if (savedWarningsLog) warningsLog = JSON.parse(savedWarningsLog);
+                if (savedBlacklist) blacklist = JSON.parse(savedBlacklist);
+                if (savedActivity) activityLog = JSON.parse(savedActivity);
+                if (savedConfig) {
+                    serverConfig = JSON.parse(savedConfig);
+                    serverSlots = serverConfig.maxPlayers;
+                    if (document.getElementById('serverSlots')) {
+                        document.getElementById('serverSlots').value = serverSlots;
+                    }
+                }
+                
+                updateVisitorsDisplay();
+                updateActivityLog();
+                loadAllData();
+            } catch (e) {
+                console.error('Error loading saved data:', e);
+            }
+        }
+
+        // ======================
+        // NAVIGATION SYSTEM
+        // ======================
+        
+        function initializeMainContent() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const sections = document.querySelectorAll('.content-section');
+            
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    const theme = this.getAttribute('data-theme');
+                    
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === target) {
+                            section.classList.add('active');
+                            document.body.setAttribute('data-theme', theme);
+                            document.querySelector('.header').setAttribute('data-theme', theme);
+                        }
+                    });
+                    
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        }
+
+        // Function to show panel
+        function showPanel(panelId) {
+            document.getElementById(panelId).classList.add('active');
+        }
+
+        // Function to manage player actions
+        function managePlayer() {
+            if (currentAdmin.type !== 'founder') {
+                alert("❌ هذه الصلاحية للفاوندر فقط!");
+                return;
+            }
+            
+            const playerName = document.getElementById('playerName').value;
+            const action = document.getElementById('playerAction').value;
+            const reason = document.getElementById('playerReason').value;
+            
+            if (!playerName || !action) {
+                alert("❌ يرجى إدخال اسم اللاعب واختيار الإجراء!");
+                return;
+            }
+            
+            let message = "";
+            switch(action) {
+                case "kick":
+                    message = `✅ تم طرد اللاعب ${playerName}`;
+                    break;
+                case "ban":
+                    message = `✅ تم حظر اللاعب ${playerName} بشكل دائم`;
+                    break;
+                case "tempban":
+                    message = `✅ تم حظر اللاعب ${playerName} مؤقتاً`;
+                    break;
+                case "mute":
+                    message = `✅ تم كتم اللاعب ${playerName}`;
+                    break;
+                case "warn":
+                    message = `✅ تم تحذير اللاعب ${playerName}`;
+                    break;
+                case "add_whitelist":
+                    message = `✅ تم إضافة اللاعب ${playerName} للقائمة البيضاء`;
+                    break;
+                case "remove_whitelist":
+                    message = `✅ تم إزالة اللاعب ${playerName} من القائمة البيضاء`;
+                    break;
+            }
+            
+            if (reason) {
+                message += `\n📝 السبب: ${reason}`;
+            }
+            
+            alert(message);
+            addActivity(`إجراء ${action} على اللاعب: ${playerName}`);
+            
+            // Clear inputs
+            document.getElementById('playerName').value = '';
+            document.getElementById('playerAction').value = '';
+            document.getElementById('playerReason').value = '';
+        }
+
+        function sendCommand() {
+            if (currentAdmin.type !== 'founder') {
+                alert("❌ هذه الصلاحية للفاوندر فقط!");
+                return;
+            }
+            
+            const command = document.getElementById('serverCommand').value;
+            if (!command) {
+                alert("❌ يرجى إدخال الأمر!");
+                return;
+            }
+            
+            alert(`✅ تم تنفيذ الأمر: ${command}\n📡 تم إرسال الأمر إلى السيرفر بنجاح.`);
+            addActivity(`تنفيذ أمر: ${command}`);
+            document.getElementById('serverCommand').value = '';
+        }
+
+        function showCommandsList() {
+            const commands = [
+                "/kick [player] - طرد لاعب",
+                "/ban [player] - حظر لاعب",
+                "/mute [player] - كتم لاعب",
+                "/warn [player] - تحذير لاعب",
+                "/tp [player] - الانتقال للاعب",
+                "/give [player] [item] - إعطاء عنصر",
+                "/gamemode [mode] [player] - تغيير وضع اللعبة",
+                "/time set [time] - تغيير الوقت",
+                "/weather [weather] - تغيير الطقس",
+                "/op [player] - إعطاء صلاحيات OP"
+            ];
+            
+            alert(`📋 قائمة الأوامر المتاحة:\n\n${commands.join('\n')}`);
+        }
+
+        function restartServer() {
+            if (currentAdmin.type !== 'founder') {
+                alert("❌ هذه الصلاحية للفاوندر فقط!");
+                return;
+            }
+            
+            if (confirm("⚠️ هل أنت متأكد من إعادة تشغيل السيرفر؟\n\nسيتم قطع الاتصال عن جميع اللاعبين مؤقتاً.")) {
+                alert("🔄 جاري إعادة تشغيل السيرفر...\n⏳ سيستغرق الأمر دقيقة واحدة.");
+                serverOnline = false;
+                
+                setTimeout(() => {
+                    serverOnline = true;
+                    alert("✅ تم إعادة تشغيل السيرفر بنجاح!");
+                    addActivity("إعادة تشغيل السيرفر");
+                }, 60000);
+            }
+        }
+
+        function showStatistics() {
+            refreshStats();
+        }
+    </script>
+</body>
+</html>
